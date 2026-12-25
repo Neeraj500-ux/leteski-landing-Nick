@@ -1,0 +1,5 @@
+import { Check } from 'lucide-react'
+import { Section, Button, go } from './ui'
+export default function Instructor(){return <Section id="teach" className="bg-sun" title="Turn What You Know Into Something Extraordinary." intro="Your knowledge has value."><div className="grid gap-10 md:grid-cols-2"><div className="text-lg"><p>Are you a teacher, trainer, coach, freelancer, professional or passionate creator?</p><p className="mt-4">Leteski gives you a platform to share your expertise, connect with learners and explore earning opportunities through online teaching.</p></div>
+<ul className="space-y-3 font-bold">{['Share Your Expertise','Conduct Online Classes','Reach Interested Learners','Create Learning Experiences','Explore Earning Opportunities','Build Your Teaching Identity'].map(x=><li key={x} className="flex gap-3 border-b border-ink/25 pb-3"><Check/>{x}</li>)}</ul></div>
+<p className="my-8 font-display text-2xl">Your knowledge could be the beginning of someone else's success story.</p><Button onClick={()=>go('Becoming an Instructor')}>Become an Instructor</Button></Section>}

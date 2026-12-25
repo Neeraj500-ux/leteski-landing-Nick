@@ -1,0 +1,6 @@
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Section } from './ui'
+const who=[['Students','Develop practical skills beyond academic education.'],['Working Professionals','Upgrade your knowledge and explore new career possibilities.'],['Teachers & Trainers','Share your expertise with interested learners.'],['Freelancers','Expand your capabilities and explore teaching opportunities.'],['Creators','Share your passion and connect with creative individuals.'],['Lifelong Learners','Discover new interests, hobbies and personal development opportunities.']]
+export default function Audience(){const[i,set]=useState(0);return <Section title="A Platform for Everyone Who Wants to Grow."><div className="flex flex-wrap gap-2">{who.map(([h],n)=><button key={h} aria-pressed={i===n} onClick={()=>set(n)} className={`rounded-full border-2 border-brand px-5 py-2 font-bold ${i===n?'bg-brand text-white':'text-brand'}`}>{h}</button>)}</div>
+<motion.p key={i} initial={{opacity:0,x:16}} animate={{opacity:1,x:0}} className="my-8 min-h-[5rem] font-display text-2xl md:text-3xl">{who[i][1]}</motion.p><p>No matter where you are in your journey, there's always something new to discover.</p></Section>}

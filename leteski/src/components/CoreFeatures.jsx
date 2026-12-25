@@ -1,0 +1,7 @@
+import { BookOpen, Wallet, Repeat } from 'lucide-react'
+import { Section, Reveal, Button, go, jump } from './ui'
+const items=[[BookOpen,'Learn New Skills','Explore subjects that match your interests, connect with instructors and develop practical skills through online courses and interactive sessions.','Explore Skills',()=>jump('skills'),'bg-brand text-white','sun'],
+[Wallet,'Teach & Earn','Turn your experience and expertise into earning opportunities. Share your knowledge, conduct online sessions and connect with people who want to learn from you.','Start Teaching',()=>go('Becoming an Instructor'),'bg-sun text-ink','line'],
+[Repeat,'Exchange Your Skills','Teach something you know in exchange for learning something new. Discover the power of collaborative, knowledge-driven learning.','Explore Skill Exchange',()=>jump('exchange'),'bg-leaf text-white','line']]
+export default function CoreFeatures(){return <Section id="features" className="bg-mist" title="Three Ways to Transform Your Potential" intro="One platform. Multiple opportunities. Endless possibilities."><div className="grid gap-5 lg:grid-cols-3">
+{items.map(([I,h,p,c,f,bg,t],n)=><Reveal key={h} delay={n*.1} className={`flex flex-col items-start rounded-3xl p-7 ${bg}`}><I size={36}/><h3 className="mt-8 text-2xl font-extrabold">{h}</h3><p className="mb-6 mt-3 flex-1">{p}</p><Button tone={t} onClick={f}>{c}</Button></Reveal>)}</div></Section>}

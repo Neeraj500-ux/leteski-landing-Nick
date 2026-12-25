@@ -1,0 +1,5 @@
+import { Video, MessageCircle, Users, Globe, Wrench } from 'lucide-react'
+import { Section, Reveal, Button, go } from './ui'
+const list=[[Video,'Live Online Classes'],[Users,'Interactive Learning Sessions'],[MessageCircle,'Direct Instructor Communication'],[Globe,'Learn From Anywhere'],[Wrench,'Practical Skill Development']]
+export default function LiveLearning(){return <Section id="live" title="Real People. Real Interactions. Real Learning." intro="Learn beyond traditional classrooms."><div className="grid gap-10 lg:grid-cols-2"><div><p className="mb-8 text-lg">Experience interactive online learning that brings knowledge to life. Connect with instructors, ask questions, participate in discussions and develop a deeper understanding of the skills you want to master.</p><Button onClick={()=>go('Learning New Skills')}>Discover Live Classes</Button></div>
+<ul className="rounded-3xl border-2 border-ink p-3">{list.map(([I,t],n)=><li key={t}><Reveal delay={n*.08} className="flex items-center gap-4 p-3 font-bold"><span className="rounded-full bg-leaf p-3 text-white"><I size={20}/></span>{t}</Reveal></li>)}</ul></div></Section>}

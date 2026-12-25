@@ -1,0 +1,5 @@
+import { motion } from 'framer-motion'
+import { Section, Reveal, Button, go } from './ui'
+const steps=[['Join Leteski','Create your profile and begin your learning journey.'],['Discover Your Interests','Explore skills, courses and instructors that match your goals.'],['Learn, Teach or Exchange','Choose how you want to participate and connect with others through learning sessions.'],['Keep Growing','Develop your abilities, share your knowledge and discover new opportunities.']]
+export default function HowItWorks(){return <Section id="how" className="bg-ink text-white" title="Your Next Skill Is Just a Few Steps Away."><motion.div initial={{scaleX:0}} whileInView={{scaleX:1}} viewport={{once:true}} transition={{duration:1.2}} className="mb-8 h-1 origin-left bg-sun"/>
+<ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([h,p],n)=><li key={h}><Reveal delay={n*.15}><span className="font-display text-5xl text-sun">{n+1}</span><h3 className="my-2 text-xl font-extrabold">{h}</h3><p className="text-white/75">{p}</p></Reveal></li>)}</ol><Button tone="sun" className="mt-10" onClick={()=>go()}>Get Started Today</Button></Section>}

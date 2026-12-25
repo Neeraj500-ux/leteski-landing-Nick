@@ -1,0 +1,6 @@
+import { Smartphone } from 'lucide-react'
+import { Section } from './ui'
+export const PLAY_URL='https://play.google.com/store/search?q=Leteski&c=apps' // replace with the app listing URL
+export default function AppDownload(){return <Section className="bg-leaf text-white"><div className="grid items-center gap-10 md:grid-cols-[2fr_1fr]"><div><p className="font-bold">Learning that goes wherever you go</p><h2 className="my-4 text-3xl font-extrabold md:text-5xl">Your Next Opportunity Fits in Your Pocket.</h2><p className="text-lg">Discover skills, connect with instructors and explore learning opportunities directly from your smartphone. Download Leteski and take the first step towards a more skilled, connected and empowered future.</p>
+<a href={PLAY_URL} target="_blank" rel="noreferrer" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-ink transition hover:-translate-y-1"><Smartphone/>Download on Google Play</a><p className="mt-4">Learn Anywhere. Teach Anywhere. Grow Everywhere.</p></div>
+<img src="/logo.png" alt="Leteski app icon" loading="lazy" className="mx-auto w-32 sm:w-40 md:w-48 lg:w-56 rotate-6 rounded-[22%] shadow-2xl"/></div></Section>}
