@@ -1,38 +1,133 @@
-
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useState } from 'react'
 import {
-  GraduationCap,
-  Users,
-  Sparkles,
-  ArrowUpRight,
-  Globe2,
-  BookOpen,
-  Quote,
-} from 'lucide-react'
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'framer-motion'
+import { GraduationCap, Users, ArrowUpRight, BookOpen, Briefcase, Palette } from 'lucide-react'
 import { Section, Button, jump } from './ui'
 
+const ROLES = [
+  { label: 'Learners', Icon: BookOpen },
+  { label: 'Educators', Icon: GraduationCap },
+  { label: 'Professionals', Icon: Briefcase },
+  { label: 'Creators', Icon: Palette },
+]
+
+const CARDS = [
+  {
+    Icon: GraduationCap,
+    from: -40,
+    glow: 'rgba(251,191,36,0.28)',
+    box: 'border-amber-200 bg-amber-50',
+    badge: 'bg-amber-400 text-slate-950',
+    line: 'bg-amber-400',
+    text: (
+      <>
+        <strong className="text-slate-950">Leteski</strong> brings learners, educators,
+        professionals and creators together in one connected digital learning ecosystem.
+      </>
+    ),
+  },
+  {
+    Icon: Users,
+    from: 40,
+    glow: 'rgba(139,92,246,0.22)',
+    box: 'border-violet-200 bg-violet-50',
+    badge: 'bg-violet-600 text-white',
+    line: 'bg-violet-500',
+    text: (
+      <>
+        Whether you're looking to master a new skill, share your expertise or connect with
+        like-minded individuals, <strong className="text-slate-950">Leteski</strong> helps you
+        take the next step towards personal and professional growth.
+      </>
+    ),
+  },
+]
+
+const QUOTE = ['Learn without boundaries.', 'Share without limitations.', 'Grow together.']
+
+// Card with 3D tilt and a light that follows the mouse (mouse only, so touch scroll stays smooth)
+function TiltCard({ card, reduced }) {
+  const { Icon, from, glow, box, badge, line, text } = card
+  const x = useMotionValue(-300)
+  const y = useMotionValue(-300)
+  const rotateX = useSpring(0, { stiffness: 150, damping: 18 })
+  const rotateY = useSpring(0, { stiffness: 150, damping: 18 })
+  const spotlight = useMotionTemplate`radial-gradient(280px circle at ${x}px ${y}px, ${glow}, transparent 70%)`
+
+  const move = (e) => {
+    if (reduced || e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    x.set(e.clientX - r.left)
+    y.set(e.clientY - r.top)
+    rotateY.set(((e.clientX - r.left) / r.width - 0.5) * 8)
+    rotateX.set(((e.clientY - r.top) / r.height - 0.5) * -8)
+  }
+
+  const leave = () => {
+    x.set(-300)
+    y.set(-300)
+    rotateX.set(0)
+    rotateY.set(0)
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: reduced ? 0 : from, scale: reduced ? 1 : 0.92 }}
+      whileInView={{ opacity: 1, x: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ type: 'spring', stiffness: 90, damping: 16 }}
+      className="min-w-0"
+    >
+      <motion.article
+        onPointerMove={move}
+        onPointerLeave={leave}
+        whileTap={reduced ? undefined : { scale: 0.98 }}
+        style={{ rotateX, rotateY, transformPerspective: 900 }}
+        className={`relative h-full overflow-hidden rounded-3xl border p-5 sm:p-8 ${box}`}
+      >
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: spotlight }}
+        />
+        <motion.div
+          aria-hidden="true"
+          initial={{ rotate: reduced ? 0 : -180, scale: reduced ? 1 : 0 }}
+          whileInView={{ rotate: 0, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ type: 'spring', delay: 0.25 }}
+          className={`relative mb-5 flex h-12 w-12 items-center justify-center rounded-2xl sm:h-14 sm:w-14 ${badge}`}
+        >
+          <Icon size={26} />
+        </motion.div>
+        <p className="relative text-base leading-relaxed text-slate-700 sm:text-lg">{text}</p>
+        <motion.div
+          aria-hidden="true"
+          initial={{ scaleX: reduced ? 1 : 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.9, delay: 0.4 }}
+          className={`relative mt-6 h-1.5 origin-left rounded-full ${line}`}
+        />
+      </motion.article>
+    </motion.div>
+  )
+}
+
 export default function About() {
-  const reducedMotion = useReducedMotion()
+  const reduced = useReducedMotion()
+  const [active, setActive] = useState(0)
 
-  const reveal = {
-    hidden: {
-      opacity: 0,
-      y: reducedMotion ? 0 : 35,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  }
-
-  const stagger = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: reducedMotion ? 0 : 0.18,
-      },
-    },
-  }
+  useEffect(() => {
+    if (reduced) return
+    const timer = setInterval(() => setActive((i) => (i + 1) % ROLES.length), 2200)
+    return () => clearInterval(timer)
+  }, [reduced, active])
 
   return (
     <Section
@@ -40,222 +135,88 @@ export default function About() {
       title="Everyone Has Something to Learn. Everyone Has Something to Teach."
       intro="More than just a learning platform."
     >
-      <div className="relative isolate mx-auto max-w-6xl">
-
-        {/* Background glow */}
-        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <div className="absolute -left-20 top-0 h-64 w-64 rounded-full bg-amber-200/30 blur-[100px]" />
-          <div className="absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-violet-200/30 blur-[100px]" />
+      <div className="mx-auto w-full max-w-6xl">
+        {/* Roles: a highlight slides between them. 2 columns on phones, 4 on larger screens */}
+        <div className="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+          {ROLES.map(({ label, Icon }, i) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => setActive(i)}
+              aria-pressed={active === i}
+              className={`relative flex min-h-[48px] min-w-0 items-center justify-center gap-2 rounded-2xl border border-slate-200 px-2 text-sm font-semibold transition-colors sm:text-base ${
+                active === i ? 'text-white' : 'text-slate-700'
+              }`}
+            >
+              {active === i && (
+                <motion.span
+                  layoutId="about-role"
+                  transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 300, damping: 28 }}
+                  className="absolute inset-0 rounded-2xl bg-slate-950"
+                />
+              )}
+              <Icon size={18} className="relative shrink-0" />
+              <span className="relative">{label}</span>
+            </button>
+          ))}
         </div>
 
-        {/* About cards */}
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6"
-        >
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+          {CARDS.map((card, i) => (
+            <TiltCard key={i} card={card} reduced={reduced} />
+          ))}
+        </div>
 
-          {/* First card */}
+        {/* Quote with spinning border and word-by-word reveal */}
+        <div className="relative mt-5 overflow-hidden rounded-3xl p-0.5 md:mt-6">
           <motion.div
-            variants={reveal}
-            transition={{ duration: 0.65 }}
-            whileHover={reducedMotion ? undefined : { y: -6 }}
-            className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[28px] border border-amber-200/70 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-5 shadow-sm transition-shadow duration-500 hover:shadow-xl hover:shadow-amber-900/5 sm:p-8"
-          >
-
-            {/* Decorative elements */}
-            <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-amber-200/60" />
-            <div className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 rounded-full border border-amber-200/60" />
-
-            <motion.div
-              animate={
-                reducedMotion
-                  ? {}
-                  : { y: [0, -8, 0], rotate: [0, 5, 0] }
-              }
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="absolute right-8 top-8 hidden text-amber-400/60 sm:block"
-              aria-hidden="true"
-            >
-              <Sparkles size={28} />
-            </motion.div>
-
-            <div className="relative mb-6 flex items-center gap-3">
-
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-400 text-slate-950 shadow-lg shadow-amber-400/25 transition-transform duration-500 group-hover:rotate-6">
-                <GraduationCap size={28} strokeWidth={1.7} />
-              </div>
-
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-200 bg-white text-amber-600">
-                <BookOpen size={19} />
-              </div>
-
-            </div>
-
-            <p className="relative z-10 text-base font-medium leading-[1.85] text-slate-700 sm:text-lg">
-              <span className="font-bold text-slate-950">
-                Leteski
-              </span>{' '}
-              brings learners, educators, professionals and creators
-              together in one connected digital learning ecosystem.
-            </p>
-
-            <div className="mt-7 flex items-center gap-2" aria-hidden="true">
-              <div className="h-1.5 w-12 rounded-full bg-amber-400 transition-all duration-500 group-hover:w-20" />
-              <div className="h-1.5 w-3 rounded-full bg-amber-200" />
-              <div className="h-1.5 w-1.5 rounded-full bg-amber-200" />
-            </div>
-
-          </motion.div>
-
-          {/* Second card */}
-          <motion.div
-            variants={reveal}
-            transition={{ duration: 0.65 }}
-            whileHover={reducedMotion ? undefined : { y: -6 }}
-            className="group relative flex min-w-0 flex-col justify-between overflow-hidden rounded-[28px] border border-violet-200/70 bg-gradient-to-br from-violet-50 via-white to-indigo-50 p-5 shadow-sm transition-shadow duration-500 hover:shadow-xl hover:shadow-violet-900/5 sm:p-8"
-          >
-
-            <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-violet-200/60" />
-            <div className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 rounded-full border border-violet-200/60" />
-
-            <motion.div
-              animate={
-                reducedMotion
-                  ? {}
-                  : { rotate: [0, 15, 0], y: [0, -6, 0] }
-              }
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="absolute right-8 top-8 hidden text-violet-400/60 sm:block"
-              aria-hidden="true"
-            >
-              <Globe2 size={30} />
-            </motion.div>
-
-            <div className="relative mb-6 flex items-center gap-3">
-
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-violet-600 text-white shadow-lg shadow-violet-500/25 transition-transform duration-500 group-hover:-rotate-6">
-                <Users size={26} strokeWidth={1.7} />
-              </div>
-
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-200 bg-white text-violet-600">
-                <Sparkles size={19} />
-              </div>
-
-            </div>
-
-            <p className="relative z-10 text-base font-medium leading-[1.85] text-slate-700 sm:text-lg">
-              Whether you're looking to master a new skill, share your
-              expertise or connect with like-minded individuals,{' '}
-              <span className="font-bold text-slate-950">
-                Leteski
-              </span>{' '}
-              helps you take the next step towards personal and
-              professional growth.
-            </p>
-
-            <div className="mt-7 flex items-center gap-2" aria-hidden="true">
-              <div className="h-1.5 w-12 rounded-full bg-violet-500 transition-all duration-500 group-hover:w-20" />
-              <div className="h-1.5 w-3 rounded-full bg-violet-200" />
-              <div className="h-1.5 w-1.5 rounded-full bg-violet-200" />
-            </div>
-
-          </motion.div>
-
-        </motion.div>
-
-        {/* Animated quote section */}
-        <motion.div
-          variants={reveal}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
-          className="relative mt-5 overflow-hidden rounded-[28px] p-[1.5px] md:mt-6"
-        >
-
-          {/* Rotating gradient border */}
-          <motion.div
-            animate={reducedMotion ? {} : { rotate: 360 }}
-            transition={{
-              duration: 12,
-              repeat: Infinity,
-              ease: 'linear',
-            }}
-            className="absolute -inset-[150%] bg-[conic-gradient(from_0deg,#fbbf24,#ffffff,#a78bfa,#ffffff,#fbbf24)]"
             aria-hidden="true"
+            style={{ x: '-50%', y: '-50%' }}
+            animate={reduced ? undefined : { rotate: 360 }}
+            transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+            className="absolute left-1/2 top-1/2 aspect-square w-[220%] bg-[conic-gradient(#fbbf24,#fb7185,#8b5cf6,#38bdf8,#fbbf24)]"
           />
 
-          <div className="relative overflow-hidden rounded-[27px] bg-white px-5 py-8 sm:px-10 sm:py-12">
-
-            <div className="pointer-events-none absolute -left-16 bottom-0 h-48 w-48 rounded-full bg-amber-100/60 blur-3xl" />
-            <div className="pointer-events-none absolute -right-16 top-0 h-48 w-48 rounded-full bg-violet-100/60 blur-3xl" />
-
-            <div className="relative flex flex-col items-center text-center">
-
-              <motion.div
-                animate={
-                  reducedMotion
-                    ? {}
-                    : { y: [0, -5, 0] }
-                }
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-600"
-                aria-hidden="true"
-              >
-                <Quote size={24} />
-              </motion.div>
-
-              <p className="font-display text-[23px] font-bold leading-[1.4] tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
-
-                Learn without boundaries.
-
-                <span className="mt-1 block">
-                  Share without limitations.
+          <div className="relative flex flex-col items-center rounded-[22px] bg-white px-4 py-10 text-center sm:px-10 sm:py-14">
+            <motion.p
+              initial={reduced ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.5 }}
+              variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
+              className="font-display text-2xl font-bold leading-snug tracking-tight text-slate-950 sm:text-3xl lg:text-4xl"
+            >
+              {QUOTE.map((sentence, s) => (
+                <span key={sentence} className="mt-2 block">
+                  {sentence.split(' ').map((word, w) => (
+                    <motion.span
+                      key={w}
+                      variants={{
+                        hidden: { opacity: 0, y: 24, rotate: 6 },
+                        visible: { opacity: 1, y: 0, rotate: 0 },
+                      }}
+                      className={`mr-[0.25em] inline-block last:mr-0 ${s === 2 ? 'text-orange-600' : ''}`}
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
                 </span>
+              ))}
+            </motion.p>
 
-                <span className="mt-2 block bg-gradient-to-r from-amber-600 via-orange-500 to-violet-600 bg-clip-text text-transparent">
-                  Grow together.
+            <motion.div
+              whileHover={reduced ? undefined : { scale: 1.05 }}
+              whileTap={reduced ? undefined : { scale: 0.96 }}
+              className="mt-8 w-full sm:w-auto [&>*]:w-full"
+            >
+              <Button onClick={() => jump('features')}>
+                <span className="inline-flex items-center justify-center gap-2">
+                  Discover Leteski
+                  <ArrowUpRight size={18} />
                 </span>
-
-              </p>
-
-              {/* CTA */}
-              <motion.div
-                whileHover={
-                  reducedMotion ? undefined : { scale: 1.04 }
-                }
-                whileTap={
-                  reducedMotion ? undefined : { scale: 0.97 }
-                }
-                className="mt-7 max-w-full"
-              >
-                <Button onClick={() => jump('features')}>
-                  <span className="inline-flex items-center justify-center gap-2">
-                    Discover Leteski
-                    <ArrowUpRight size={18} />
-                  </span>
-                </Button>
-              </motion.div>
-
-            </div>
+              </Button>
+            </motion.div>
           </div>
-        </motion.div>
-
+        </div>
       </div>
     </Section>
   )
