@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Section, go } from './ui'
 
@@ -10,182 +10,102 @@ const steps = [
   ['Keep Growing', 'Develop your abilities, share your knowledge and discover new opportunities.'],
 ]
 
-const STYLE = [
-  { color: '#7c3aed', fill: 'from-violet-600 to-violet-900' },
-  { color: '#0369a1', fill: 'from-sky-700 to-sky-950' },
-  { color: '#e11d48', fill: 'from-rose-600 to-rose-900' },
-  { color: '#c2410c', fill: 'from-orange-700 to-orange-950' },
-]
+const COLORS = ['#7c3aed', '#0369a1', '#e11d48', '#c2410c']
 
 const forever = (duration, extra) => ({ duration, repeat: Infinity, ease: 'easeInOut', ...extra })
+
+function Step({ title, text, i, reduced }) {
+  const ref = useRef(null)
+  // Stays "reached" after the step scrolls up past the screen
+  const reached = useInView(ref, { margin: '1000% 0px -35% 0px' })
+  const color = COLORS[i]
+  const left = i % 2 === 0
+
+  return (
+    <li ref={ref} className="relative pl-20 md:grid md:grid-cols-2 md:gap-28 md:pl-0">
+      {/* Number on the line */}
+      <span className="absolute left-7 top-6 z-10 -ml-7 flex h-14 w-14 items-center justify-center md:left-1/2">
+        {reached && !reduced && (
+          <motion.span
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full border-2"
+            style={{ borderColor: color }}
+            animate={{ scale: [1, 1.7], opacity: [0.6, 0] }}
+            transition={forever(1.8, { ease: 'easeOut' })}
+          />
+        )}
+        <motion.span
+          className="relative flex h-full w-full items-center justify-center rounded-full border-4 border-white font-display text-xl font-extrabold shadow-lg transition-colors duration-500"
+          style={{ backgroundColor: reached ? color : '#e2e8f0', color: reached ? '#ffffff' : '#475569' }}
+          animate={reduced ? undefined : { scale: reached ? 1.1 : 0.9, rotate: reached ? 360 : 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          {i + 1}
+        </motion.span>
+      </span>
+
+      {/* Card: left, right, left, right on larger screens */}
+      <motion.div
+        initial={reduced ? false : { opacity: 0, x: left ? -70 : 70 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ type: 'spring', stiffness: 80, damping: 16 }}
+        className={`min-w-0 ${left ? 'md:col-start-1 md:text-right' : 'md:col-start-2'}`}
+      >
+        <motion.div
+          whileHover={reduced ? undefined : { y: -8, scale: 1.02 }}
+          className="relative overflow-hidden rounded-3xl border bg-white p-6 transition-[border-color,box-shadow] duration-500 sm:p-8"
+          style={{
+            borderColor: reached ? `${color}66` : '#e2e8f0',
+            boxShadow: reached ? `0 30px 60px -30px ${color}99` : '0 15px 30px -25px rgba(15,23,42,0.3)',
+          }}
+        >
+          <motion.span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-1.5"
+            style={{ backgroundColor: color, originX: left ? 1 : 0 }}
+            initial={false}
+            animate={{ scaleX: reached ? 1 : 0 }}
+            transition={{ duration: 0.7 }}
+          />
+          <h3 className="text-xl font-extrabold text-slate-950 sm:text-2xl">{title}</h3>
+          <p className="mt-3 leading-relaxed text-slate-600 sm:text-lg">{text}</p>
+        </motion.div>
+      </motion.div>
+    </li>
+  )
+}
 
 export default function HowItWorks() {
   const reduced = useReducedMotion()
   const ref = useRef(null)
-  const inView = useInView(ref, { amount: 0.2 })
-  const [active, setActive] = useState(0)
-  const [paused, setPaused] = useState(false)
+  const inView = useInView(ref, { amount: 0.1 })
   const live = inView && !reduced
-  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1024px)').matches)
-
-  useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)')
-    const update = () => setWide(query.matches)
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-
-  useEffect(() => {
-    if (!wide || !live || paused) return
-    const timer = setTimeout(() => setActive((i) => (i + 1) % steps.length), 2800)
-    return () => clearTimeout(timer)
-  }, [active, live, paused, wide])
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 65%', 'end 65%'] })
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 })
+  const tip = useTransform(progress, (v) => `${v * 100}%`)
 
   return (
     <Section id="how" title="Your Next Skill Is Just a Few Steps Away.">
-      <div ref={ref} className="relative isolate mx-auto w-full max-w-7xl overflow-hidden rounded-3xl px-1 py-4 sm:rounded-[2.5rem] sm:border sm:border-slate-200/80 sm:bg-gradient-to-b sm:from-white sm:to-slate-50 sm:px-8 sm:py-12 sm:shadow-[0_40px_90px_-40px_rgba(49,46,129,0.35)]">
-        {['left-0 top-0 bg-violet-200', 'right-0 bottom-20 bg-amber-200'].map((pos, i) => (
-          <motion.span
-            key={pos}
-            aria-hidden="true"
-            className={`pointer-events-none absolute -z-10 h-48 w-48 rounded-full opacity-50 blur-3xl sm:h-80 sm:w-80 ${pos}`}
-            animate={live ? { x: [0, i ? -60 : 60, 0], scale: [1, 1.25, 1] } : undefined}
-            transition={forever(8 + i * 2)}
-          />
-        ))}
+      <div ref={ref} className="mx-auto w-full max-w-5xl">
+        <div className="relative">
+          {/* Line: on the left for phones, in the middle for larger screens */}
+          <div aria-hidden="true" className="absolute bottom-0 left-7 top-0 -ml-0.5 w-1 rounded-full bg-slate-200 md:left-1/2">
+            <motion.div
+              className="h-full w-full origin-top rounded-full bg-gradient-to-b from-violet-600 via-rose-500 to-orange-500"
+              style={{ scaleY: reduced ? 1 : progress }}
+            />
+            {!reduced && (
+              <motion.span className="absolute left-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full bg-white shadow-[0_0_20px_8px_rgba(244,63,94,0.6)]" style={{ top: tip }} />
+            )}
+          </div>
 
-        <ol onPointerLeave={() => setPaused(false)} className="grid grid-cols-1 gap-12 lg:grid-cols-4 lg:gap-5">
-          {steps.map(([title, text], i) => {
-            const on = active === i
-            const done = i < active
-            const { color, fill } = STYLE[i]
-            return (
-              <motion.li
-                key={title}
-                initial={reduced ? false : { opacity: 0, x: wide ? 0 : i % 2 ? 60 : -60, y: 50 }}
-                whileInView={{ opacity: 1, x: 0, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ type: 'spring', stiffness: 80, damping: 15, delay: i * 0.12 }}
-                className="relative flex min-w-0 flex-col items-center gap-4 lg:items-stretch"
-              >
-                {/* Number with connecting line: down on mobile, across on desktop */}
-                <div className="flex w-full justify-center lg:relative">
-                  {i < steps.length - 1 && (
-                    <>
-                      <span aria-hidden="true" className="absolute left-1/2 top-full -ml-0.5 h-12 w-1 overflow-hidden rounded-full bg-slate-200 lg:hidden">
-                        <motion.span className="block h-full w-full origin-top" style={{ backgroundColor: color }} initial={false} animate={{ scaleY: done ? 1 : 0 }} transition={{ duration: 0.6 }} />
-                      </span>
-                      <span aria-hidden="true" className="absolute left-1/2 top-1/2 -mt-0.5 hidden h-1 w-[calc(100%+1.25rem)] overflow-hidden rounded-full bg-slate-200 lg:block">
-                        <motion.span className="block h-full w-full origin-left" style={{ backgroundColor: color }} initial={false} animate={{ scaleX: done ? 1 : 0 }} transition={{ duration: 0.6 }} />
-                      </span>
-                    </>
-                  )}
-
-                  {on && live && i < steps.length - 1 && (
-                    <>
-                      <motion.span aria-hidden="true" className="absolute left-1/2 -ml-1.5 h-3 w-3 rounded-full lg:hidden" style={{ backgroundColor: color, boxShadow: `0 0 14px 4px ${color}88` }} initial={{ top: '100%', opacity: 0 }} animate={{ top: ['100%', 'calc(100% + 2.5rem)'], opacity: [0, 1, 0] }} transition={forever(1.4)} />
-                      <motion.span aria-hidden="true" className="absolute top-1/2 -mt-1.5 hidden h-3 w-3 rounded-full lg:block" style={{ backgroundColor: color, boxShadow: `0 0 14px 4px ${color}88` }} initial={{ left: '50%', opacity: 0 }} animate={{ left: '150%', opacity: [0, 1, 0] }} transition={forever(1.4)} />
-                    </>
-                  )}
-
-                  <span className="relative z-10 flex h-14 w-14 items-center justify-center lg:h-20 lg:w-20">
-                    {on && live && (
-                      <motion.span
-                        aria-hidden="true"
-                        className="absolute inset-0 rounded-full border-2"
-                        style={{ borderColor: color }}
-                        animate={{ scale: [1, 1.6], opacity: [0.7, 0] }}
-                        transition={forever(1.6, { ease: 'easeOut' })}
-                      />
-                    )}
-                    {on && (
-                      <motion.span
-                        aria-hidden="true"
-                        className="absolute -inset-2 rounded-full border-2 border-dashed"
-                        style={{ borderColor: color }}
-                        animate={live ? { rotate: 360 } : undefined}
-                        transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-                      />
-                    )}
-                    <motion.span
-                      className="relative flex h-full w-full items-center justify-center rounded-full border-2 font-display text-2xl font-extrabold shadow-lg transition-colors duration-500 lg:text-3xl"
-                      style={{
-                        borderColor: color,
-                        backgroundColor: on || done ? color : '#ffffff',
-                        color: on || done ? '#ffffff' : color,
-                      }}
-                      animate={{ scale: on ? 1.1 : 1 }}
-                    >
-                      {i + 1}
-                    </motion.span>
-                  </span>
-                </div>
-
-                <motion.button
-                  type="button"
-                  onClick={() => setActive(i)}
-                  onViewportEnter={() => !wide && setActive(i)}
-                  viewport={{ margin: '-45% 0px -45% 0px' }}
-                  onPointerEnter={(e) => {
-                    if (e.pointerType !== 'mouse') return
-                    setActive(i)
-                    setPaused(true)
-                  }}
-                  onFocus={() => {
-                    setActive(i)
-                    setPaused(true)
-                  }}
-                  onBlur={() => setPaused(false)}
-                  aria-current={on ? 'step' : undefined}
-                  animate={{ y: on && !reduced && wide ? -8 : 0, scale: !wide && !on && !reduced ? 0.95 : 1 }}
-                  whileTap={reduced ? undefined : { scale: 0.97 }}
-                  className={`relative isolate w-full flex-1 overflow-hidden rounded-3xl border bg-white p-6 pb-8 text-left lg:min-h-[17rem] lg:p-7 lg:pb-9 transition-[border-color,box-shadow] duration-500 lg:mt-4 ${
-                    on ? 'border-transparent shadow-2xl shadow-slate-900/25' : 'border-slate-200 shadow-md'
-                  }`}
-                >
-                  <motion.span aria-hidden="true" className={`absolute inset-0 -z-10 bg-gradient-to-br ${fill}`} initial={false} animate={{ opacity: on ? 1 : 0 }} transition={{ duration: 0.6 }} />
-                  {on && live && (
-                    <motion.span
-                      aria-hidden="true"
-                      className="absolute inset-y-0 left-0 -z-10 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-                      initial={{ x: '-160%' }}
-                      animate={{ x: '320%' }}
-                      transition={{ duration: 1.4, delay: 0.2 }}
-                    />
-                  )}
-                  {on &&
-                    !reduced &&
-                    [10, 28, 50, 72, 90].map((left, n) => (
-                      <motion.span
-                        key={left}
-                        aria-hidden="true"
-                        className="absolute bottom-0 -z-10 h-2 w-2 rounded-full bg-white"
-                        style={{ left: `${left}%` }}
-                        initial={{ opacity: 0 }}
-                        animate={{ y: [0, -180], opacity: [0, 0.8, 0] }}
-                        transition={forever(2.4, { delay: n * 0.35, ease: 'easeOut' })}
-                      />
-                    ))}
-                  <motion.span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute -bottom-8 right-1 -z-10 font-display text-[9rem] font-extrabold leading-none ${on ? 'text-white/15' : 'text-slate-900/5'}`}
-                    animate={live ? { y: [0, -10, 0] } : undefined}
-                    transition={forever(4, { delay: i * 0.4 })}
-                  >
-                    {i + 1}
-                  </motion.span>
-                  {wide && on && live && !paused && (
-                    <span aria-hidden="true" className="absolute inset-x-6 bottom-4 h-1 overflow-hidden rounded-full bg-white/25">
-                      <motion.span className="block h-full w-full origin-left rounded-full bg-white" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 2.8, ease: 'linear' }} />
-                    </span>
-                  )}
-                  <h3 className={`text-xl font-extrabold transition-colors duration-500 ${on ? 'text-white' : 'text-slate-950'}`}>{title}</h3>
-                  <p className={`mt-2 leading-relaxed transition-colors duration-500 ${on ? 'text-white/90' : 'text-slate-600'}`}>{text}</p>
-                </motion.button>
-              </motion.li>
-            )
-          })}
-        </ol>
+          <ol className="space-y-10 md:space-y-4">
+            {steps.map(([title, text], i) => (
+              <Step key={title} title={title} text={text} i={i} reduced={reduced} />
+            ))}
+          </ol>
+        </div>
 
         <div className="mt-12 flex justify-center">
           <motion.div
