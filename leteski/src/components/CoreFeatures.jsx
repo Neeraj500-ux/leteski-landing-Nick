@@ -1,132 +1,113 @@
-import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
-import { BookOpen, Wallet, Repeat, ArrowRight } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
+import {
+  BookOpen, Wallet, Repeat, ArrowUpRight,
+  GraduationCap, Play, TrendingUp, IndianRupee, Code2, Palette,
+} from 'lucide-react'
 import { Section, go, jump } from './ui'
 
 const items = [
-  [BookOpen, 'Learn New Skills', 'Explore subjects that match your interests, connect with instructors and develop practical skills through online courses and interactive sessions.', 'Explore Skills', () => jump('skills'), 'bg-brand text-white'],
-  [Wallet, 'Teach & Earn', 'Turn your experience and expertise into earning opportunities. Share your knowledge, conduct online sessions and connect with people who want to learn from you.', 'Start Teaching', () => go('Becoming an Instructor'), 'bg-sun text-ink'],
-  [Repeat, 'Exchange Your Skills', 'Teach something you know in exchange for learning something new. Discover the power of collaborative, knowledge-driven learning.', 'Explore Skill Exchange', () => jump('exchange'), 'bg-leaf text-white'],
+  {
+    Icon: BookOpen,
+    title: 'Learn New Skills',
+    text: 'Explore subjects that match your interests, connect with instructors and develop practical skills through online courses and interactive sessions.',
+    cta: 'Explore Skills',
+    action: () => jump('skills'),
+    accent: '#6d28d9',
+    tint: '#f4f0ff',
+    minis: [GraduationCap, Play],
+  },
+  {
+    Icon: Wallet,
+    title: 'Teach & Earn',
+    text: 'Turn your experience and expertise into earning opportunities. Share your knowledge, conduct online sessions and connect with people who want to learn from you.',
+    cta: 'Start Teaching',
+    action: () => go('Becoming an Instructor'),
+    accent: '#b45309',
+    tint: '#fdf6e9',
+    minis: [TrendingUp, IndianRupee],
+  },
+  {
+    Icon: Repeat,
+    title: 'Exchange Your Skills',
+    text: 'Teach something you know in exchange for learning something new. Discover the power of collaborative, knowledge-driven learning.',
+    cta: 'Explore Skill Exchange',
+    action: () => jump('exchange'),
+    accent: '#0369a1',
+    tint: '#edf7fd',
+    minis: [Code2, Palette],
+  },
 ]
 
-// Each icon has its own movement
-const moves = [
-  { rotateY: [0, 180, 360] },
-  { y: [0, -10, 0], scale: [1, 1.12, 1] },
-  { rotate: [0, 180, 360] },
-]
+const lift = 'transition-transform duration-700 ease-out motion-reduce:transition-none'
 
-const forever = (duration, extra) => ({ duration, repeat: Infinity, ease: 'easeInOut', ...extra })
-
-function Card({ item, n, reduced }) {
-  const [Icon, title, text, cta, onClick, bg] = item
-  const x = useMotionValue(-400)
-  const y = useMotionValue(-400)
-  const rotateX = useSpring(0, { stiffness: 150, damping: 18 })
-  const rotateY = useSpring(0, { stiffness: 150, damping: 18 })
-  const light = useMotionTemplate`radial-gradient(320px circle at ${x}px ${y}px, rgba(255,255,255,0.3), transparent 70%)`
-
-  const move = (e) => {
-    if (reduced || e.pointerType !== 'mouse') return
-    const r = e.currentTarget.getBoundingClientRect()
-    x.set(e.clientX - r.left)
-    y.set(e.clientY - r.top)
-    rotateY.set(((e.clientX - r.left) / r.width - 0.5) * 10)
-    rotateX.set(((e.clientY - r.top) / r.height - 0.5) * -10)
-  }
-
-  const leave = () => {
-    x.set(-400)
-    y.set(-400)
-    rotateX.set(0)
-    rotateY.set(0)
-  }
+function Visual({ Icon, minis, accent, tint }) {
+  const [First, Second] = minis
+  const mini = `absolute flex h-12 w-12 items-center justify-center rounded-2xl bg-white ${lift}`
+  const miniStyle = { color: accent, boxShadow: `0 14px 28px -14px ${accent}80` }
 
   return (
-    <motion.div
-      initial={reduced ? false : { opacity: 0, y: 80, scale: 0.9 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ type: 'spring', stiffness: 80, damping: 14, delay: n * 0.15 }}
-      className="min-w-0"
+    <div
+      aria-hidden="true"
+      className="relative flex h-52 items-center justify-center overflow-hidden rounded-3xl"
+      style={{ background: `linear-gradient(180deg, ${tint}, ${tint}66)` }}
     >
-      <motion.article
-        onPointerMove={move}
-        onPointerLeave={leave}
-        whileHover={reduced ? undefined : { y: -12 }}
-        style={{ rotateX, rotateY, transformPerspective: 900 }}
-        className={`relative isolate flex h-full flex-col items-start overflow-hidden rounded-[2rem] p-8 shadow-2xl shadow-slate-900/20 sm:p-10 lg:min-h-[30rem] ${bg}`}
+      {/* Two quiet rings */}
+      <span className="absolute h-44 w-44 rounded-full border" style={{ borderColor: `${accent}1f` }} />
+      <span className="absolute h-64 w-64 rounded-full border" style={{ borderColor: `${accent}12` }} />
+
+      <span
+        className={`relative flex h-24 w-24 items-center justify-center rounded-[28px] text-white group-hover:scale-105 ${lift}`}
+        style={{
+          background: `linear-gradient(145deg, ${accent}cc, ${accent})`,
+          boxShadow: `inset 0 1px 0 #ffffff66, 0 24px 40px -18px ${accent}`,
+        }}
       >
-        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: light }} />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-white/25 via-transparent to-black/20" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[1.5rem] border border-white/25" />
+        <Icon size={40} strokeWidth={1.5} />
+      </span>
 
-        {/* Moving rings in the corner */}
-        {[0, 1, 2].map((i) => (
-          <motion.span
-            key={i}
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 -z-10 h-56 w-56 rounded-full border-2 border-current opacity-10"
-            animate={reduced ? undefined : { scale: [0.4, 1.6], opacity: [0.35, 0] }}
-            transition={forever(4.5, { delay: i * 1.5, ease: 'easeOut' })}
-          />
-        ))}
+      <span className={`${mini} left-[14%] top-8 group-hover:-translate-y-2`} style={miniStyle}>
+        <First size={20} strokeWidth={1.7} />
+      </span>
+      <span className={`${mini} bottom-8 right-[14%] group-hover:translate-y-2`} style={miniStyle}>
+        <Second size={20} strokeWidth={1.7} />
+      </span>
+    </div>
+  )
+}
 
-        {/* Large faded icon in the background */}
-        <motion.span
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-10 -right-8 -z-10 opacity-10"
-          animate={reduced ? undefined : { rotate: [-12, 8, -12], y: [0, -14, 0] }}
-          transition={forever(7)}
-        >
-          <Icon size={200} strokeWidth={1.2} />
-        </motion.span>
+function FeatureCard({ item, index, reduced }) {
+  const { title, text, cta, action, accent } = item
 
-        <motion.span
-          aria-hidden="true"
-          className="flex h-20 w-20 items-center justify-center rounded-3xl border border-white/40 bg-white/20 shadow-lg backdrop-blur"
-          animate={reduced ? undefined : moves[n]}
-          transition={forever(3.5, { repeatDelay: 0.8 })}
-        >
-          <Icon size={38} />
-        </motion.span>
+  return (
+    <motion.article
+      initial={reduced ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      className="group flex min-w-0 flex-col rounded-[32px] border border-slate-200/80 bg-white p-3 shadow-[0_1px_2px_#0f172a0a,0_24px_48px_-32px_#0f172a33] transition-shadow duration-500 hover:shadow-[0_1px_2px_#0f172a0a,0_40px_64px_-32px_#0f172a4d]"
+    >
+      <Visual {...item} />
 
-        <h3 className="mt-8 text-2xl font-extrabold sm:text-3xl">{title}</h3>
-        <p className="mb-8 mt-4 flex-1 leading-relaxed sm:text-lg">{text}</p>
+      <div className="flex flex-1 flex-col px-4 pb-4 pt-8">
+        <h3 className="font-display text-2xl font-bold tracking-tight text-slate-950">{title}</h3>
+        <p className="mb-8 mt-3 flex-1 text-[15px] leading-7 text-slate-600">{text}</p>
 
-        <motion.button
+        <button
           type="button"
-          onClick={onClick}
-          whileHover={reduced ? undefined : 'hover'}
-          whileTap={reduced ? undefined : { scale: 0.96 }}
-          className="relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full bg-white py-2 pl-6 pr-2 text-left text-base font-bold text-slate-950 shadow-xl shadow-black/20 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
+          onClick={action}
+          className="group/btn flex min-h-14 w-full items-center justify-between gap-3 rounded-full border border-slate-200 py-1.5 pl-6 pr-1.5 text-left text-sm font-semibold text-slate-950 transition-colors duration-300 hover:border-slate-950 hover:bg-slate-950 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
         >
-          {/* Dark fill slides in on hover */}
-          <motion.span
+          {cta}
+          <span
             aria-hidden="true"
-            className="absolute inset-0 origin-left bg-slate-950"
-            initial={{ scaleX: 0 }}
-            variants={{ hover: { scaleX: 1 } }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-          />
-          <motion.span className="relative" variants={{ hover: { color: '#ffffff' } }}>
-            {cta}
-          </motion.span>
-          <motion.span
-            aria-hidden="true"
-            className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-950 text-white"
-            variants={{ hover: { backgroundColor: '#ffffff', color: '#020617', rotate: -45 } }}
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white group-hover/btn:rotate-45 ${lift}`}
+            style={{ background: accent }}
           >
-            <motion.span
-              className="inline-flex"
-              animate={reduced ? undefined : { x: [0, 4, 0] }}
-              transition={forever(1.3)}
-            >
-              <ArrowRight size={20} />
-            </motion.span>
-          </motion.span>
-        </motion.button>
-      </motion.article>
-    </motion.div>
+            <ArrowUpRight size={19} />
+          </span>
+        </button>
+      </div>
+    </motion.article>
   )
 }
 
@@ -134,10 +115,15 @@ export default function CoreFeatures() {
   const reduced = useReducedMotion()
 
   return (
-    <Section id="features" className="bg-mist" title="Three Ways to Transform Your Potential" intro="One platform. Multiple opportunities. Endless possibilities.">
-      <div className="mx-auto grid w-full max-w-6xl gap-5 lg:grid-cols-3 lg:gap-6">
-        {items.map((item, n) => (
-          <Card key={item[1]} item={item} n={n} reduced={reduced} />
+    <Section
+      id="features"
+      className="bg-mist"
+      title="Three Ways to Transform Your Potential"
+      intro="One platform. Multiple opportunities. Endless possibilities."
+    >
+      <div className="mx-auto grid w-full max-w-md gap-6 lg:max-w-6xl lg:grid-cols-3 lg:gap-7">
+        {items.map((item, index) => (
+          <FeatureCard key={item.title} item={item} index={index} reduced={reduced} />
         ))}
       </div>
     </Section>

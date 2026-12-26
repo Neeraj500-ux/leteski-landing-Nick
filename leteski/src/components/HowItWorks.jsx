@@ -1,75 +1,113 @@
 import { useRef } from 'react'
-import { motion, useInView, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import {
+  motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion,
+  useScroll, useSpring, useTransform,
+} from 'framer-motion'
+import { ArrowRight, Compass, Repeat2, Rocket, UserPlus } from 'lucide-react'
 import { Section, go } from './ui'
 
 const steps = [
-  ['Join Leteski', 'Create your profile and begin your learning journey.'],
-  ['Discover Your Interests', 'Explore skills, courses and instructors that match your goals.'],
-  ['Learn, Teach or Exchange', 'Choose how you want to participate and connect with others through learning sessions.'],
-  ['Keep Growing', 'Develop your abilities, share your knowledge and discover new opportunities.'],
+  ['Join Leteski', 'Create your profile and begin your learning journey.', UserPlus, '#7c3aed'],
+  ['Discover Your Interests', 'Explore skills, courses and instructors that match your goals.', Compass, '#0284c7'],
+  ['Learn, Teach or Exchange', 'Choose how you want to participate and connect with others through learning sessions.', Repeat2, '#e11d48'],
+  ['Keep Growing', 'Develop your abilities, share your knowledge and discover new opportunities.', Rocket, '#d97706'],
 ]
 
-const COLORS = ['#7c3aed', '#0369a1', '#e11d48', '#c2410c']
+const loop = (duration, extra) => ({ duration, repeat: Infinity, ease: 'easeInOut', ...extra })
 
-const forever = (duration, extra) => ({ duration, repeat: Infinity, ease: 'easeInOut', ...extra })
-
-function Step({ title, text, i, reduced }) {
+function Step({ title, text, Icon, color, i, reduced, live }) {
   const ref = useRef(null)
-  // Stays "reached" after the step scrolls up past the screen
   const reached = useInView(ref, { margin: '1000% 0px -35% 0px' })
-  const color = COLORS[i]
   const left = i % 2 === 0
 
+  // Pointer position drives the 3D tilt and spotlight
+  const px = useMotionValue(0.5)
+  const py = useMotionValue(0.5)
+  const rotateX = useSpring(useTransform(py, [0, 1], [5, -5]), { stiffness: 150, damping: 18 })
+  const rotateY = useSpring(useTransform(px, [0, 1], [-5, 5]), { stiffness: 150, damping: 18 })
+  const sx = useTransform(px, (v) => `${v * 100}%`)
+  const sy = useTransform(py, (v) => `${v * 100}%`)
+  const spotlight = useMotionTemplate`radial-gradient(300px circle at ${sx} ${sy}, ${color}1f, transparent 70%)`
+
+  const move = (e) => {
+    if (reduced || e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    px.set((e.clientX - r.left) / r.width)
+    py.set((e.clientY - r.top) / r.height)
+  }
+  const leave = () => { px.set(0.5); py.set(0.5) }
+
   return (
-    <li ref={ref} className="relative pl-12 sm:pl-20 md:grid md:grid-cols-2 md:gap-24 md:pl-0 lg:gap-28">
-      {/* Number on the line */}
-      <span className="absolute left-5 top-5 z-10 -ml-5 flex h-10 w-10 items-center justify-center sm:left-7 sm:top-6 sm:-ml-7 sm:h-14 sm:w-14 md:left-1/2">
-        {reached && !reduced && (
+    <li ref={ref} className="relative pl-14 sm:pl-20 md:grid md:grid-cols-2 md:gap-24 md:pl-0">
+      {/* Icon node on the line */}
+      <span className="absolute left-0 top-6 z-10 flex h-11 w-11 items-center justify-center sm:h-14 sm:w-14 md:left-1/2 md:-ml-7">
+        {reached && live && (
           <motion.span
             aria-hidden="true"
             className="absolute inset-0 rounded-full border-2"
             style={{ borderColor: color }}
-            animate={{ scale: [1, 1.4], opacity: [0.6, 0] }}
-            transition={forever(1.8, { ease: 'easeOut' })}
+            animate={{ scale: [1, 1.6], opacity: [0.5, 0] }}
+            transition={loop(2.2, { ease: 'easeOut' })}
           />
         )}
         <motion.span
-          className="relative flex h-full w-full items-center justify-center rounded-full border-2 border-white font-display text-base sm:border-4 sm:text-xl font-extrabold shadow-lg transition-colors duration-500"
-          style={{ backgroundColor: reached ? color : '#e2e8f0', color: reached ? '#ffffff' : '#475569' }}
-          animate={reduced ? undefined : { scale: reached ? 1.1 : 0.9, rotate: reached ? 360 : 0 }}
-          transition={{ duration: 0.6 }}
+          aria-hidden="true"
+          className="relative flex h-full w-full items-center justify-center rounded-full border-4 border-white transition-colors duration-500"
+          style={{
+            backgroundColor: reached ? color : '#f1f5f9',
+            color: reached ? '#ffffff' : '#94a3b8',
+            boxShadow: reached ? `0 10px 24px -6px ${color}99` : '0 2px 8px #0f172a14',
+          }}
+          animate={reduced ? undefined : { scale: reached ? 1 : 0.85 }}
+          transition={{ type: 'spring', stiffness: 220, damping: 12 }}
         >
-          {i + 1}
+          <Icon size={20} />
         </motion.span>
       </span>
 
-      {/* Card: left, right, left, right on larger screens */}
       <motion.div
-        initial={reduced ? false : { opacity: 0, x: left ? -70 : 70 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ type: 'spring', stiffness: 80, damping: 16 }}
-        className={`min-w-0 ${left ? 'md:col-start-1 md:text-right' : 'md:col-start-2'}`}
+        initial={reduced ? false : { opacity: 0, y: 40, x: left ? -30 : 30 }}
+        whileInView={{ opacity: 1, y: 0, x: 0 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className={`min-w-0 [perspective:1000px] ${left ? 'md:col-start-1' : 'md:col-start-2'}`}
       >
         <motion.div
-          whileHover={reduced ? undefined : { y: -8, scale: 1.02 }}
-          className="relative overflow-hidden rounded-3xl border bg-white p-5 transition-[border-color,box-shadow] duration-500 lg:p-8"
+          onPointerMove={move}
+          onPointerLeave={leave}
           style={{
-            borderColor: reached ? `${color}66` : '#e2e8f0',
-            boxShadow: reached ? `0 30px 60px -30px ${color}99` : '0 15px 30px -25px rgba(15,23,42,0.3)',
+            ...(reduced ? {} : { rotateX, rotateY }),
+            boxShadow: `0 24px 48px -24px ${color}55, 0 2px 6px #0f172a0a`,
           }}
+          whileHover={reduced ? undefined : { y: -4 }}
+          className="relative overflow-hidden rounded-3xl p-[2px]"
         >
-          <motion.span
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-1.5"
-            style={{ backgroundColor: color, originX: left ? 1 : 0 }}
-            initial={false}
-            animate={{ scaleX: reached ? 1 : 0 }}
-            transition={{ duration: 0.7 }}
-          />
-          <h3 className="break-words text-lg font-extrabold leading-snug text-slate-950 sm:text-xl lg:text-2xl">{title}</h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base lg:text-lg">{text}</p>
+          {/* Soft light travelling around the border */}
+          <span aria-hidden="true" className="absolute inset-0" style={{ background: `${color}26` }} />
+          {reached && (
+            <motion.span
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 aspect-square w-[200%]"
+              style={{ x: '-50%', y: '-50%', background: `conic-gradient(transparent 65%, ${color}, transparent 90%)` }}
+              animate={live ? { rotate: 360 } : undefined}
+              transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
+            />
+          )}
+          <div className="relative overflow-hidden rounded-[22px] bg-white p-5 sm:p-7">
+            <motion.span aria-hidden="true" className="absolute inset-0" style={{ background: spotlight }} />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-7 right-3 font-display text-8xl font-extrabold opacity-10"
+              style={{ color }}
+            >
+              {i + 1}
+            </span>
+            <h3 className="relative break-words text-lg font-extrabold leading-snug text-slate-900 sm:text-2xl">
+              <span className="sr-only">Step {i + 1}: </span>{title}
+            </h3>
+            <span aria-hidden="true" className="relative mt-3 block h-1 w-10 rounded-full" style={{ background: color }} />
+            <p className="relative mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">{text}</p>
+          </div>
         </motion.div>
       </motion.div>
     </li>
@@ -78,83 +116,96 @@ function Step({ title, text, i, reduced }) {
 
 export default function HowItWorks() {
   const reduced = useReducedMotion()
-  const ref = useRef(null)
-  const inView = useInView(ref, { amount: 0.1 })
+  const panel = useRef(null)
+  const track = useRef(null)
+  const inView = useInView(panel, { amount: 0.05 })
   const live = inView && !reduced
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 65%', 'end 65%'] })
+  const { scrollYProgress } = useScroll({ target: track, offset: ['start 65%', 'end 65%'] })
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 })
   const tip = useTransform(progress, (v) => `${v * 100}%`)
 
+  // Magnetic button
+  const bx = useSpring(0, { stiffness: 200, damping: 15 })
+  const by = useSpring(0, { stiffness: 200, damping: 15 })
+  const pull = (e) => {
+    if (reduced || e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    bx.set((e.clientX - r.left - r.width / 2) * 0.25)
+    by.set((e.clientY - r.top - r.height / 2) * 0.4)
+  }
+  const release = () => { bx.set(0); by.set(0) }
+
   return (
     <Section id="how" title="Your Next Skill Is Just a Few Steps Away.">
-      <div ref={ref} className="mx-auto w-full min-w-0 max-w-5xl overflow-x-clip px-2 pb-6">
-        <div className="relative">
-          {/* Line: on the left for phones, in the middle for larger screens */}
-          <div aria-hidden="true" className="absolute bottom-0 left-5 top-0 -ml-0.5 w-1 rounded-full bg-slate-200 sm:left-7 md:left-1/2">
+      <div ref={panel} className="relative isolate mx-auto w-full min-w-0 max-w-6xl overflow-hidden rounded-[2rem] border border-violet-100 bg-gradient-to-b from-violet-50 via-white to-amber-50 px-4 py-10 sm:px-10 sm:py-16">
+        {/* Dot grid, faded toward the edges */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 [background-image:radial-gradient(#8b5cf633_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+        />
+        {/* Drifting pastel glows */}
+        <motion.div
+          aria-hidden="true"
+          className="absolute -left-32 -top-32 -z-10 h-96 w-96 rounded-full bg-violet-300/40 blur-3xl"
+          animate={live ? { x: [0, 120, 0], y: [0, 80, 0] } : undefined}
+          transition={loop(14)}
+        />
+        <motion.div
+          aria-hidden="true"
+          className="absolute -bottom-32 -right-32 -z-10 h-96 w-96 rounded-full bg-rose-300/30 blur-3xl"
+          animate={live ? { x: [0, -110, 0], y: [0, -90, 0] } : undefined}
+          transition={loop(17)}
+        />
+
+        <div ref={track} className="relative mx-auto max-w-5xl">
+          <div aria-hidden="true" className="absolute bottom-0 left-[20px] top-0 w-1 rounded-full bg-slate-200 sm:left-[26px] md:left-1/2 md:-ml-0.5">
             <motion.div
-              className="h-full w-full origin-top rounded-full bg-gradient-to-b from-violet-600 via-rose-500 to-orange-500"
+              className="h-full w-full origin-top rounded-full bg-gradient-to-b from-violet-500 via-rose-500 to-amber-500"
               style={{ scaleY: reduced ? 1 : progress }}
             />
             {!reduced && (
-              <motion.span className="absolute left-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full bg-white shadow-[0_0_20px_8px_rgba(244,63,94,0.6)]" style={{ top: tip }} />
+              <motion.span className="absolute left-1/2 -ml-2 -mt-2 h-4 w-4 rounded-full border-[3px] border-rose-500 bg-white shadow-[0_0_16px_4px_rgba(244,63,94,0.3)]" style={{ top: tip }} />
             )}
           </div>
 
-          <ol className="space-y-6 md:space-y-4">
-            {steps.map(([title, text], i) => (
-              <Step key={title} title={title} text={text} i={i} reduced={reduced} />
+          <ol className="space-y-8 md:space-y-2">
+            {steps.map(([title, text, Icon, color], i) => (
+              <Step key={title} title={title} text={text} Icon={Icon} color={color} i={i} reduced={reduced} live={live} />
             ))}
           </ol>
         </div>
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-14 flex justify-center">
           <motion.div
             className="relative w-full sm:w-auto"
-            whileHover={reduced ? undefined : { scale: 1.05, y: -3 }}
+            style={{ x: bx, y: by }}
+            onPointerMove={pull}
+            onPointerLeave={release}
             whileTap={reduced ? undefined : { scale: 0.96 }}
           >
-            {/* Breathing colour glow behind the button */}
             <motion.span
               aria-hidden="true"
-              className="absolute inset-1 rounded-full bg-gradient-to-r from-violet-500 via-rose-500 to-amber-400 blur-xl"
-              animate={live ? { opacity: [0.45, 0.9, 0.45], scale: [1, 1.08, 1] } : { opacity: 0.5 }}
-              transition={forever(2.2)}
+              className="absolute inset-2 rounded-full bg-black/50 blur-xl"
+              animate={live ? { opacity: [0.25, 0.55, 0.25], scale: [1, 1.08, 1] } : undefined}
+              transition={loop(2.4)}
             />
-
             <button
               type="button"
               onClick={() => go()}
-              className="group relative block w-full overflow-hidden rounded-full p-[3px] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-slate-950 sm:w-auto"
+              className="group relative flex min-h-[60px] w-full items-center justify-between gap-6 overflow-hidden rounded-full border-2 border-black bg-black py-2 transition-colors duration-300 hover:text-black pl-8 pr-2 text-base font-bold text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:text-lg"
             >
-              {/* Colours turning around the edge */}
+              {/* White fill rises on hover */}
+              <span aria-hidden="true" className="absolute inset-0 translate-y-full bg-white transition-transform duration-300 ease-out group-hover:translate-y-0 motion-reduce:transition-none" />
               <motion.span
                 aria-hidden="true"
-                className="absolute left-1/2 top-1/2 aspect-square w-[110%] bg-[conic-gradient(#fbbf24,#fb7185,#8b5cf6,#38bdf8,#fbbf24)]"
-                style={{ x: '-50%', y: '-50%' }}
-                animate={live ? { rotate: 360 } : undefined}
-                transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
+                className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                initial={{ x: '-160%' }}
+                animate={live ? { x: '460%' } : undefined}
+                transition={loop(1.4, { repeatDelay: 1.8 })}
               />
-
-              <span className="relative flex min-h-[60px] items-center justify-between gap-3 overflow-hidden rounded-full bg-gradient-to-b from-slate-800 to-slate-950 py-2 pl-5 sm:gap-6 sm:pl-8 pr-2 text-base font-bold tracking-wide text-white sm:text-lg">
-                <motion.span
-                  aria-hidden="true"
-                  className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                  initial={{ x: '-160%' }}
-                  animate={live ? { x: '460%' } : undefined}
-                  transition={forever(1.5, { repeatDelay: 1.6 })}
-                />
-                <span className="relative">Get Started Today</span>
-
-                {/* Arrow flies out and comes back in */}
-                <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white text-slate-950 transition-colors duration-300 group-hover:bg-amber-300">
-                  <motion.span
-                    className="inline-flex"
-                    animate={live ? { x: [0, 30, -30, 0], opacity: [1, 0, 0, 1] } : undefined}
-                    transition={forever(1.6, { repeatDelay: 0.8, times: [0, 0.45, 0.55, 1] })}
-                  >
-                    <ArrowRight size={22} />
-                  </motion.span>
-                </span>
+              <span className="relative">Get Started Today</span>
+              <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:bg-black group-hover:text-white group-hover:-rotate-45">
+                <ArrowRight size={22} />
               </span>
             </button>
           </motion.div>

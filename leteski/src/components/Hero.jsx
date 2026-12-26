@@ -4,7 +4,7 @@ import {
 } from 'framer-motion'
 import {
   ArrowUpRight, ArrowRight, ArrowLeftRight, GraduationCap, Code2, Palette,
-  Mic, Globe2, Wallet, Video, CheckCircle2, Zap, BookOpen, Users, Pause, Play,
+  Mic, Globe2, Wallet, Video, CheckCircle2, Zap, BookOpen, Users,
 } from 'lucide-react'
 import { go } from './ui'
 
@@ -15,6 +15,8 @@ const pink = 'bg-pink-100 text-pink-700'
 const blue = 'bg-blue-100 text-blue-700'
 const green = 'bg-emerald-100 text-emerald-700'
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-700'
+const headGradient = 'bg-gradient-to-r from-[#100d1c] via-[#2e1065] to-[#4c1d95] bg-clip-text text-transparent'
+const flowGradient = 'hx-flow bg-[linear-gradient(90deg,#301264,#7c3aed,#db2777,#f97316,#301264)] bg-clip-text text-transparent'
 
 const skills = [
   { teach: 'Web Development', learn: 'UI/UX Design', a: Code2, b: Palette, ac: violet, bc: orange },
@@ -23,10 +25,16 @@ const skills = [
 ]
 
 const features = [
-  [Video, 'Live Classes', 'Learn interactively', violet],
-  [ArrowLeftRight, 'Skill Exchange', 'Share your knowledge', blue],
-  [Globe2, 'Learn Anywhere', 'Your time, your pace', green],
-  [Wallet, 'Teach & Earn', 'Turn skills into income', orange],
+  [Video, 'Live Classes', 'Learn interactively'],
+  [ArrowLeftRight, 'Skill Exchange', 'Share your knowledge'],
+  [Globe2, 'Learn From Anywhere', 'Your time, your pace'],
+  [Wallet, 'Teach & Earn', 'Turn skills into income'],
+]
+
+const floating = [
+  [Video, 'Live Sessions', 'Learn interactively', violet, '-left-10 top-[14%]'],
+  [ArrowLeftRight, 'Skill Exchange', 'Share what you know', blue, '-right-10 top-[44%]'],
+  [Wallet, 'Teach & Earn', 'Monetize your skills', orange, '-left-10 bottom-[8%]'],
 ]
 
 // Feature icons ke solid gradient colors
@@ -43,14 +51,12 @@ const css = `
 @keyframes hx-flow { to { background-position: 200% center } }
 @keyframes hx-shine { 0%,60% { transform: translateX(-160%) skewX(-20deg) } 100% { transform: translateX(420%) skewX(-20deg) } }
 @keyframes hx-drift { 50% { transform: translate(-60px,50px) scale(1.15) } }
-@keyframes hx-fill { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 .hx-spin { animation: hx-spin 3.5s linear infinite }
 .hx-flow { background-size: 200% auto; animation: hx-flow 5s linear infinite }
 .hx-shine { animation: hx-shine 3.8s ease-in-out infinite }
 .hx-drift { animation: hx-drift 12s ease-in-out infinite }
-.hx-fill { transform-origin: left; animation: hx-fill 3.5s linear both }
 @media (prefers-reduced-motion: reduce) {
-  .hx-spin, .hx-flow, .hx-shine, .hx-drift, .hx-fill { animation: none }
+  .hx-spin, .hx-flow, .hx-shine, .hx-drift { animation: none }
   .hx-shine { display: none }
 }
 `
@@ -102,17 +108,23 @@ function SkillDashboard({ still }) {
     x.set(((e.clientX - r.left) / r.width - 0.5) * 12)
     y.set(-((e.clientY - r.top) / r.height - 0.5) * 10)
   }
-  const reset = () => { x.set(0); y.set(0) }
 
+  const step = (dir) => setActive((i) => (i + dir + skills.length) % skills.length)
+
+  // Auto slide (mouse upar ho to ruk jaata hai)
   useEffect(() => {
     if (still || paused) return
-    const timer = setTimeout(() => setActive((i) => (i + 1) % skills.length), 3500)
+    const timer = setTimeout(() => step(1), 3500)
     return () => clearTimeout(timer)
   }, [still, paused, active])
 
   return (
-    <div onPointerMove={tilt} onPointerLeave={reset} className="relative mx-auto w-full max-w-[560px]">
-      {/* Phone ke peeche glow aur ghoomti rings */}
+    <div
+      onPointerMove={tilt}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && setPaused(true)}
+      onPointerLeave={() => { x.set(0); y.set(0); setPaused(false) }}
+      className="relative mx-auto w-full max-w-[560px]"
+    >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center">
         <div className="h-72 w-72 rounded-full bg-violet-400/30 blur-[80px]" />
         {[[400, 28, 1], [500, 40, -1]].map(([size, duration, dir]) => (
@@ -128,10 +140,14 @@ function SkillDashboard({ still }) {
         ))}
       </div>
 
-      <motion.div style={{ rotateX, rotateY, transformPerspective: 1000 }}>
+      <motion.div
+        animate={still ? undefined : { y: [0, -8, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ rotateX, rotateY, transformPerspective: 1000 }}
+      >
         <motion.div
           {...rise(still, 0.3)}
-          className="relative mx-auto w-full max-w-[300px] overflow-hidden rounded-[36px] border-[7px] border-[#24134e] bg-[#f6f4fd] shadow-[0_40px_90px_-20px_rgba(76,29,149,0.55)]"
+          className="relative mx-auto w-full max-w-[320px] overflow-hidden rounded-[36px] border-[7px] border-[#24134e] bg-[#f6f4fd] shadow-[0_40px_90px_-20px_rgba(76,29,149,0.55)]"
         >
           <div aria-hidden="true" className="flex justify-center bg-[#24134e] pt-2">
             <span className="h-5 w-20 rounded-full bg-black" />
@@ -144,7 +160,7 @@ function SkillDashboard({ still }) {
             </div>
           </div>
 
-          <div className="space-y-3 p-3 lg:min-h-[420px]">
+          <div className="space-y-3 p-3 pb-5">
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#110d24] via-[#28164f] to-[#5926b5] p-4 text-white">
               <Shine />
               <h3 className="text-lg font-extrabold leading-tight">
@@ -155,7 +171,13 @@ function SkillDashboard({ still }) {
               <p className="mt-1.5 text-[11px] text-white/75">Discover. Connect. Learn together.</p>
             </div>
 
-            <div className="relative">
+            {/* Phone par swipe karke skill badlo */}
+            <motion.div
+              onPanEnd={(_, info) => {
+                if (Math.abs(info.offset.x) > 40) step(info.offset.x < 0 ? 1 : -1)
+              }}
+              className="relative cursor-grab touch-pan-y select-none active:cursor-grabbing"
+            >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={active}
@@ -163,7 +185,7 @@ function SkillDashboard({ still }) {
                   animate={{ opacity: 1, rotateX: 0, y: 0 }}
                   exit={still ? undefined : { opacity: 0, rotateX: 60, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  className="flex items-stretch gap-5 sm:gap-7"
+                  className="flex items-stretch gap-4 sm:gap-6"
                 >
                   <SkillCard icon={current.a} title={current.teach} label="You teach" color={current.ac} />
                   <SkillCard icon={current.b} title={current.learn} label="You learn" color={current.bc} />
@@ -177,53 +199,25 @@ function SkillDashboard({ still }) {
               >
                 <ArrowLeftRight size={16} />
               </motion.div>
-            </div>
+            </motion.div>
 
-            <div className="flex items-center gap-2.5 rounded-xl border border-emerald-100 bg-emerald-50 p-2.5">
+            <button
+              type="button"
+              onClick={() => step(1)}
+              className={`flex w-full items-center gap-2.5 rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-left transition hover:bg-emerald-100 active:scale-95 ${focus}`}
+            >
               <span className="relative grid place-items-center">
                 {!still && <span aria-hidden="true" className="absolute h-4 w-4 animate-ping rounded-full bg-emerald-400/60" />}
                 <CheckCircle2 size={18} className="relative shrink-0 text-emerald-700" />
               </span>
               <p className="text-xs font-bold text-emerald-900">Discover a new skill match</p>
-            </div>
-
-            <div className="flex items-center justify-center gap-2">
-              {skills.map((skill, i) => (
-                <button
-                  key={skill.teach}
-                  type="button"
-                  aria-label={`Show skill example ${i + 1}`}
-                  aria-pressed={active === i}
-                  onClick={() => setActive(i)}
-                  className={`flex h-8 items-center rounded-lg px-1 ${focus}`}
-                >
-                  <span className={`h-1.5 overflow-hidden rounded-full bg-violet-200 transition-all duration-500 ${active === i ? 'w-8' : 'w-2'}`}>
-                    {active === i && (
-                      <span className={`block h-full bg-violet-800 ${paused || still ? '' : 'hx-fill'}`} />
-                    )}
-                  </span>
-                </button>
-              ))}
-              {!still && (
-                <button
-                  type="button"
-                  onClick={() => setPaused(!paused)}
-                  aria-label={paused ? 'Play skill animation' : 'Pause skill animation'}
-                  className={`ml-2 grid h-8 w-8 place-items-center rounded-full bg-violet-100 text-violet-800 hover:bg-violet-200 ${focus}`}
-                >
-                  {paused ? <Play size={13} /> : <Pause size={13} />}
-                </button>
-              )}
-            </div>
+              <ArrowRight size={16} aria-hidden="true" className="ml-auto shrink-0 text-emerald-700" />
+            </button>
           </div>
         </motion.div>
       </motion.div>
 
-      {[
-        [Video, 'Live Sessions', 'Learn interactively', violet, '-left-10 top-[14%]'],
-        [ArrowLeftRight, 'Skill Exchange', 'Share what you know', blue, '-right-10 top-[44%]'],
-        [Wallet, 'Teach & Earn', 'Monetize your skills', orange, '-left-10 bottom-[8%]'],
-      ].map(([icon, title, text, color, position], i) => (
+      {floating.map(([icon, title, text, color, position], i) => (
         <motion.div
           key={title}
           initial={still ? false : { opacity: 0, scale: 0.6 }}
@@ -252,7 +246,7 @@ export default function Hero() {
   return (
     <MotionConfig reducedMotion="user">
       <style>{css}</style>
-      <section id="top" className="relative isolate overflow-hidden bg-[#fcfbff] px-4 py-8 text-[#100d1c] sm:px-6 lg:px-16 lg:pb-10 lg:pt-3">
+      <section id="top" className="relative isolate overflow-hidden bg-[#fcfbff] px-4 py-6 text-[#100d1c] sm:px-6 sm:py-8 lg:px-16 lg:pb-10 lg:pt-3">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(rgba(109,40,217,0.13)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
           <div className="hx-drift absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-violet-300/50 blur-[100px]" />
@@ -260,30 +254,27 @@ export default function Hero() {
         </div>
 
         <div className="relative mx-auto max-w-[1200px]">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
             <div className="min-w-0 text-center lg:pt-5 lg:text-left">
-              {/* Animated badge: ghoomta border + shine + pulse icon */}
-              <motion.div {...rise(still)} className="relative mb-4 inline-flex max-w-full overflow-hidden rounded-full bg-violet-200 p-[2px] shadow-[0_8px_30px_rgba(109,40,217,0.25)]">
+              <motion.div {...rise(still)} className="relative mb-5 inline-flex max-w-full overflow-hidden rounded-full bg-violet-200 p-[2px] shadow-[0_8px_30px_rgba(109,40,217,0.25)]">
                 <span aria-hidden="true" className="hx-spin absolute left-1/2 top-1/2 aspect-square w-[110%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(transparent_55%,#7c3aed_75%,#fb923c_90%,transparent)]" />
-                <div className="relative flex items-center gap-2 overflow-hidden rounded-full bg-white px-3 py-2">
-                  <span className="relative grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#28164f] text-white">
+                <div className="relative flex items-center gap-2 overflow-hidden rounded-full bg-white px-3 py-2 sm:gap-2.5 sm:px-4 sm:py-2.5">
+                  <span className="relative grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#28164f] text-white">
                     {!still && <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-full bg-violet-500/50" />}
-                    <Zap size={13} fill="currentColor" className="relative" />
+                    <Zap size={15} fill="currentColor" className="relative" />
                   </span>
-                  <span className="text-left text-[11px] font-bold text-[#35176d] sm:text-xs">
+                  <span className="text-left text-[13px] font-extrabold leading-snug text-[#35176d] sm:text-[15px]">
                     The Future of Learning & Skill Exchange
                   </span>
                   <span aria-hidden="true" className="hx-shine absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-violet-300/50 to-transparent" />
                 </div>
               </motion.div>
 
-              <h1 className="font-display text-[clamp(1.4rem,7.2vw,2.8rem)] font-extrabold leading-[1.16] tracking-[-0.04em] sm:text-[clamp(2rem,5.4vw,3.4rem)] lg:text-[clamp(1.9rem,min(3.85vw,8.4vh),3.4rem)]">
-                <motion.span {...rise(still, 0.1)} className="block whitespace-nowrap"><span className="bg-gradient-to-r from-[#100d1c] via-[#2e1065] to-[#4c1d95] bg-clip-text text-transparent">Learn What You Love.</span></motion.span>
-                <motion.span {...rise(still, 0.22)} className="mt-1.5 block whitespace-nowrap"><span className="bg-gradient-to-r from-[#100d1c] via-[#2e1065] to-[#4c1d95] bg-clip-text text-transparent">Teach What You Know.</span></motion.span>
+              <h1 className="font-display text-[clamp(1.3rem,7vw,2.8rem)] font-extrabold leading-[1.16] tracking-[-0.04em] sm:text-[clamp(2rem,5.4vw,3.4rem)] lg:text-[clamp(1.9rem,min(3.85vw,8.4vh),3.4rem)]">
+                <motion.span {...rise(still, 0.1)} className="block whitespace-nowrap"><span className={headGradient}>Learn What You Love.</span></motion.span>
+                <motion.span {...rise(still, 0.22)} className="mt-1.5 block whitespace-nowrap"><span className={headGradient}>Teach What You Know.</span></motion.span>
                 <motion.span {...rise(still, 0.34)} className="mt-1.5 block whitespace-nowrap text-[0.88em]">
-                  <span className="hx-flow block bg-[linear-gradient(90deg,#301264,#7c3aed,#db2777,#f97316,#301264)] bg-clip-text pb-2 text-transparent">
-                    Unlock New Opportunities.
-                  </span>
+                  <span className={`block pb-2 ${flowGradient}`}>Unlock New Opportunities.</span>
                 </motion.span>
               </h1>
 
@@ -319,7 +310,7 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => go('Learning New Skills')}
-                  className={`group relative flex items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-r from-[#21113f] to-[#6d28d9] px-6 py-3.5 text-sm font-bold text-white shadow-[0_14px_35px_rgba(76,29,149,0.4)] transition hover:-translate-y-1 motion-reduce:transform-none ${focus}`}
+                  className={`group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-r from-[#21113f] to-[#6d28d9] px-6 py-4 text-sm font-bold text-white shadow-[0_14px_35px_rgba(76,29,149,0.4)] transition hover:-translate-y-1 active:scale-95 motion-reduce:transform-none sm:w-auto sm:py-3.5 ${focus}`}
                 >
                   <Shine />
                   <BookOpen size={18} /> Start Learning Today
@@ -328,14 +319,14 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => go('Becoming an Instructor')}
-                  className={`group flex items-center justify-center gap-2.5 rounded-2xl border border-violet-200 bg-white/80 px-6 py-3.5 text-sm font-bold text-[#28164f] backdrop-blur transition hover:-translate-y-1 hover:border-violet-500 hover:bg-violet-50 motion-reduce:transform-none ${focus}`}
+                  className={`group flex w-full items-center justify-center gap-2.5 rounded-2xl border border-violet-200 bg-white/80 px-6 py-4 text-sm font-bold text-[#28164f] backdrop-blur transition hover:-translate-y-1 hover:border-violet-500 hover:bg-violet-50 active:scale-95 motion-reduce:transform-none sm:w-auto sm:py-3.5 ${focus}`}
                 >
                   <GraduationCap size={21} /> Become an Instructor
                   <ArrowRight size={17} className="transition group-hover:translate-x-1" />
                 </button>
               </motion.div>
 
-              <div className="mt-5 flex items-center justify-center gap-3 lg:hidden">
+              <div className="mx-auto mt-5 flex w-fit max-w-full items-center gap-3 rounded-2xl border border-violet-200 bg-white/80 px-4 py-3 shadow-[0_8px_22px_-10px_rgba(109,40,217,0.35)] lg:hidden">
                 <div className="flex shrink-0 -space-x-2">
                   {[[Code2, violet], [Palette, orange], [Mic, pink], [Users, green]].map(([Icon, color], i) => (
                     <span key={i} className={`grid h-9 w-9 place-items-center rounded-full border-[3px] border-white ${color}`}>
@@ -343,7 +334,7 @@ export default function Hero() {
                     </span>
                   ))}
                 </div>
-                <div className="text-left">
+                <div className="min-w-0 text-left">
                   <p className="text-xs font-extrabold text-[#171322]">One Community. Endless Skills.</p>
                   <p className="mt-1 text-xs text-slate-600">Learn together. Grow together.</p>
                 </div>
@@ -355,7 +346,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-2 gap-3 border-t border-violet-200/60 pt-7 sm:gap-4 lg:mt-10 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-3 border-t border-violet-200/60 pt-7 sm:gap-4 lg:grid-cols-4">
             {features.map(([icon, title, text], i) => (
               <motion.div
                 key={title}
@@ -363,18 +354,19 @@ export default function Hero() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 whileHover={still ? undefined : { y: -8, transition: { duration: 0.25 } }}
+                whileTap={still ? undefined : { scale: 0.96 }}
                 transition={{ delay: i * 0.12, duration: 0.6, ease }}
-                className="group relative flex min-w-0 flex-col items-center overflow-hidden rounded-3xl border border-violet-200/70 bg-white/90 px-3 py-6 text-center shadow-[0_10px_30px_-15px_rgba(109,40,217,0.3)] backdrop-blur transition-[border-color,box-shadow] hover:border-violet-400 hover:shadow-[0_20px_45px_-15px_rgba(109,40,217,0.35)] sm:p-5"
+                className="group relative flex min-w-0 flex-col items-center overflow-hidden rounded-3xl border border-violet-200/70 bg-white/90 px-2 py-5 text-center shadow-[0_10px_30px_-15px_rgba(109,40,217,0.3)] backdrop-blur transition-[border-color,box-shadow] hover:border-violet-400 hover:shadow-[0_20px_45px_-15px_rgba(109,40,217,0.35)] sm:p-5"
               >
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-center scale-x-50 bg-gradient-to-r from-violet-600 via-pink-500 to-orange-400 transition-transform duration-500 group-hover:scale-x-100" />
-                <IconBox icon={icon} color={glow[i]} className="mb-4 h-14 w-14 !rounded-2xl ring-4 ring-white transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 [&>svg]:h-7 [&>svg]:w-7" />
-                <h3 className="font-display text-base font-extrabold tracking-tight text-[#171322] transition-colors group-hover:text-violet-700 sm:text-xl">{title}</h3>
+                <IconBox icon={icon} color={glow[i]} className="mb-3 h-12 w-12 !rounded-2xl ring-4 ring-white transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:mb-4 sm:h-14 sm:w-14 [&>svg]:h-6 [&>svg]:w-6 sm:[&>svg]:h-7 sm:[&>svg]:w-7" />
+                <h3 className="font-display text-[15px] font-extrabold leading-tight tracking-tight text-[#171322] transition-colors group-hover:text-violet-700 sm:text-xl">{title}</h3>
                 <p className="mt-1.5 text-[13px] font-semibold leading-relaxed text-[#4b4560] sm:text-[15px]">{text}</p>
               </motion.div>
             ))}
           </div>
 
-          <p className="hx-flow mt-8 bg-[linear-gradient(90deg,#301264,#7c3aed,#db2777,#f97316,#301264)] bg-clip-text pb-1 text-center font-display text-lg font-extrabold text-transparent sm:text-2xl">
+          <p className={`mt-8 pb-1 text-center font-display text-lg font-extrabold sm:text-2xl ${flowGradient}`}>
             Your Skills. Your Potential. Your Future.
           </p>
         </div>

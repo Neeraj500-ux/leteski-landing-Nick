@@ -1,16 +1,105 @@
 import { useEffect, useState } from 'react'
-import { Section, Button } from './ui'
+import { MotionConfig, motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
+import { Section } from './ui'
 import { cats } from './SkillCategories'
-const interests=['Learning New Skills','Becoming an Instructor','Exchanging Skills','General Enquiry']
-const blank={name:'',email:'',mobile:'',interest:'',category:''}
-export default function LeadForm(){const[v,set]=useState(blank),[sent,setSent]=useState(false)
-useEffect(()=>{const h=e=>set(o=>({...o,interest:e.detail.interest||o.interest,category:e.detail.category||o.category}));addEventListener('lead',h);return()=>removeEventListener('lead',h)},[])
-const bind=k=>({name:k,value:v[k],required:true,className:'field',onChange:e=>{set({...v,[k]:e.target.value});setSent(false)}})
-const submit=e=>{e.preventDefault();const body=Object.entries(v).map(([k,x])=>`${k}: ${x}`).join('\n')+'\nConsent: yes';location.href=`mailto:gizmoverseprivatelimited@gmail.com?subject=Leteski enquiry&body=${encodeURIComponent(body)}`;setSent(true)}
-return <Section id="join" className="bg-brand text-white" title="Ready to Unlock Your Potential?" intro="Take the first step towards learning, teaching or exchanging skills with Leteski."><form onSubmit={submit} className="grid max-w-3xl gap-4 sm:grid-cols-2">
-<label>Full Name<input {...bind('name')} autoComplete="name"/></label><label>Email Address<input type="email" {...bind('email')} autoComplete="email"/></label>
-<label>Mobile Number<input type="tel" pattern="[+0-9 ]{10,15}" title="10 to 15 digits" {...bind('mobile')}/></label>
-<label>I Am Interested In<select {...bind('interest')}><option value="">Select one</option>{interests.map(x=><option key={x}>{x}</option>)}</select></label>
-<label className="sm:col-span-2">Preferred Skill Category<select {...bind('category')}><option value="">Select one</option>{cats.map(c=><option key={c[1]}>{c[1]}</option>)}</select></label>
-<label className="flex gap-3 text-sm sm:col-span-2"><input type="checkbox" required className="mt-1"/><span>I agree to be contacted regarding Leteski's services and learning opportunities, in accordance with the <a className="underline" href="https://www.gizmoverse.org">Privacy Policy</a>.</span></label>
-<Button tone="sun" type="submit">Get Started Now</Button>{sent&&<p role="status" className="sm:col-span-2">Your email app should open with your details. Press send there to finish.</p>}</form></Section>}
+
+const interests = ['Learning New Skills', 'Becoming an Instructor', 'Exchanging Skills', 'General Enquiry']
+const blank = { name: '', email: '', mobile: '', interest: '', category: '' }
+
+// text-base on phones stops iOS from zooming into the field
+const input = 'mt-2 block min-h-[52px] w-full min-w-0 rounded-2xl border-2 border-slate-200 bg-white px-4 text-base font-medium text-slate-900 outline-none transition duration-300 placeholder:text-slate-400 hover:border-violet-300 focus:-translate-y-0.5 focus:border-violet-600 focus:ring-4 focus:ring-violet-200'
+
+const rise = (i) => ({
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { delay: i * 0.08, type: 'spring', stiffness: 120, damping: 16 },
+})
+
+export default function LeadForm() {
+  const [v, set] = useState(blank)
+  const [sent, setSent] = useState(false)
+
+  useEffect(() => {
+    const h = (e) => set((o) => ({ ...o, interest: e.detail.interest || o.interest, category: e.detail.category || o.category }))
+    addEventListener('lead', h)
+    return () => removeEventListener('lead', h)
+  }, [])
+
+  const bind = (k) => ({
+    name: k,
+    value: v[k],
+    required: true,
+    className: input,
+    onChange: (e) => {
+      set({ ...v, [k]: e.target.value })
+      setSent(false)
+    },
+  })
+
+  const submit = (e) => {
+    e.preventDefault()
+    const body = Object.entries(v).map(([k, x]) => `${k}: ${x}`).join('\n') + '\nConsent: yes'
+    location.href = `mailto:gizmoverseprivatelimited@gmail.com?subject=Leteski enquiry&body=${encodeURIComponent(body)}`
+    setSent(true)
+  }
+
+  const filled = Object.values(v).filter(Boolean).length
+  const label = 'block min-w-0 text-sm font-bold text-slate-700'
+
+  return (
+    <Section id="join" title="Ready to Unlock Your Potential?" intro="Take the first step towards learning, teaching or exchanging skills with Leteski.">
+      <MotionConfig reducedMotion="user">
+        <div className="relative isolate mx-auto w-full max-w-4xl overflow-hidden rounded-3xl border border-white bg-gradient-to-br from-violet-50 via-white to-amber-50 p-3 shadow-[0_50px_100px_-50px_#7c3aed66] ring-1 ring-violet-100 sm:rounded-[2rem] sm:p-8">
+          <motion.div aria-hidden="true" className="absolute -left-28 -top-28 -z-10 h-80 w-80 rounded-full bg-violet-300/40 blur-3xl" animate={{ x: [0, 90, 0], y: [0, 60, 0] }} transition={{ duration: 14, repeat: Infinity }} />
+          <motion.div aria-hidden="true" className="absolute -bottom-28 -right-28 -z-10 h-80 w-80 rounded-full bg-rose-300/30 blur-3xl" animate={{ x: [0, -90, 0], y: [0, -60, 0] }} transition={{ duration: 17, repeat: Infinity }} />
+
+          <form onSubmit={submit} className="grid grid-cols-1 gap-4 rounded-2xl bg-white/90 p-4 text-left shadow-xl shadow-violet-900/10 sm:grid-cols-2 sm:gap-5 sm:rounded-3xl sm:p-8">
+            {/* Fills as the form is completed */}
+            <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-slate-100 sm:col-span-2">
+              <motion.div className="h-full origin-left bg-gradient-to-r from-violet-600 via-rose-500 to-amber-500" initial={false} animate={{ scaleX: filled / 5 }} transition={{ type: 'spring', stiffness: 120, damping: 18 }} />
+            </div>
+
+            <motion.label {...rise(0)} className={label}>Full Name<input {...bind('name')} autoComplete="name" placeholder="Your name" /></motion.label>
+            <motion.label {...rise(1)} className={label}>Email Address<input type="email" {...bind('email')} autoComplete="email" placeholder="you@example.com" /></motion.label>
+            <motion.label {...rise(2)} className={label}>Mobile Number<input type="tel" pattern="[+0-9 ]{10,15}" title="10 to 15 digits" autoComplete="tel" {...bind('mobile')} placeholder="10-digit number" /></motion.label>
+            <motion.label {...rise(3)} className={label}>I Am Interested In
+              <select {...bind('interest')}>
+                <option value="">Select one</option>
+                {interests.map((x) => <option key={x}>{x}</option>)}
+              </select>
+            </motion.label>
+            <motion.label {...rise(4)} className={`${label} sm:col-span-2`}>Preferred Skill Category
+              <select {...bind('category')}>
+                <option value="">Select one</option>
+                {cats.map((c) => <option key={c[1]}>{c[1]}</option>)}
+              </select>
+            </motion.label>
+
+            <motion.label {...rise(5)} className="flex gap-3 text-sm leading-relaxed text-slate-600 sm:col-span-2">
+              <input type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-violet-600" />
+              <span>I agree to be contacted regarding Leteski's services and learning opportunities, in accordance with the <a className="font-bold text-violet-700 underline" href="https://www.gizmoverse.org">Privacy Policy</a>.</span>
+            </motion.label>
+
+            <motion.div {...rise(6)} className="sm:col-span-2">
+              <motion.button type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full border-2 border-black bg-black py-2 pl-6 pr-2 text-base font-bold text-white shadow-xl shadow-black/25 transition-colors duration-300 hover:text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:pl-8 sm:text-lg">
+                <span aria-hidden="true" className="absolute inset-0 translate-y-full bg-white transition-transform duration-300 group-hover:translate-y-0 motion-reduce:transition-none" />
+                <span className="relative">Get Started Now</span>
+                <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:-rotate-45 group-hover:bg-black group-hover:text-white">
+                  <ArrowRight size={22} />
+                </span>
+              </motion.button>
+            </motion.div>
+
+            {sent && (
+              <motion.p role="status" initial={{ opacity: 0, y: 12, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="rounded-2xl bg-emerald-50 p-4 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200 sm:col-span-2">
+                Your email app should open with your details. Press send there to finish.
+              </motion.p>
+            )}
+          </form>
+        </div>
+      </MotionConfig>
+    </Section>
+  )
+}
