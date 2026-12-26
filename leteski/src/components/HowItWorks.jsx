@@ -22,20 +22,20 @@ function Step({ title, text, i, reduced }) {
   const left = i % 2 === 0
 
   return (
-    <li ref={ref} className="relative pl-20 md:grid md:grid-cols-2 md:gap-28 md:pl-0">
+    <li ref={ref} className="relative pl-12 sm:pl-20 md:grid md:grid-cols-2 md:gap-24 md:pl-0 lg:gap-28">
       {/* Number on the line */}
-      <span className="absolute left-7 top-6 z-10 -ml-7 flex h-14 w-14 items-center justify-center md:left-1/2">
+      <span className="absolute left-5 top-5 z-10 -ml-5 flex h-10 w-10 items-center justify-center sm:left-7 sm:top-6 sm:-ml-7 sm:h-14 sm:w-14 md:left-1/2">
         {reached && !reduced && (
           <motion.span
             aria-hidden="true"
             className="absolute inset-0 rounded-full border-2"
             style={{ borderColor: color }}
-            animate={{ scale: [1, 1.7], opacity: [0.6, 0] }}
+            animate={{ scale: [1, 1.4], opacity: [0.6, 0] }}
             transition={forever(1.8, { ease: 'easeOut' })}
           />
         )}
         <motion.span
-          className="relative flex h-full w-full items-center justify-center rounded-full border-4 border-white font-display text-xl font-extrabold shadow-lg transition-colors duration-500"
+          className="relative flex h-full w-full items-center justify-center rounded-full border-2 border-white font-display text-base sm:border-4 sm:text-xl font-extrabold shadow-lg transition-colors duration-500"
           style={{ backgroundColor: reached ? color : '#e2e8f0', color: reached ? '#ffffff' : '#475569' }}
           animate={reduced ? undefined : { scale: reached ? 1.1 : 0.9, rotate: reached ? 360 : 0 }}
           transition={{ duration: 0.6 }}
@@ -54,7 +54,7 @@ function Step({ title, text, i, reduced }) {
       >
         <motion.div
           whileHover={reduced ? undefined : { y: -8, scale: 1.02 }}
-          className="relative overflow-hidden rounded-3xl border bg-white p-6 transition-[border-color,box-shadow] duration-500 sm:p-8"
+          className="relative overflow-hidden rounded-3xl border bg-white p-5 transition-[border-color,box-shadow] duration-500 lg:p-8"
           style={{
             borderColor: reached ? `${color}66` : '#e2e8f0',
             boxShadow: reached ? `0 30px 60px -30px ${color}99` : '0 15px 30px -25px rgba(15,23,42,0.3)',
@@ -68,8 +68,8 @@ function Step({ title, text, i, reduced }) {
             animate={{ scaleX: reached ? 1 : 0 }}
             transition={{ duration: 0.7 }}
           />
-          <h3 className="text-xl font-extrabold text-slate-950 sm:text-2xl">{title}</h3>
-          <p className="mt-3 leading-relaxed text-slate-600 sm:text-lg">{text}</p>
+          <h3 className="break-words text-lg font-extrabold leading-snug text-slate-950 sm:text-xl lg:text-2xl">{title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:mt-3 sm:text-base lg:text-lg">{text}</p>
         </motion.div>
       </motion.div>
     </li>
@@ -87,10 +87,10 @@ export default function HowItWorks() {
 
   return (
     <Section id="how" title="Your Next Skill Is Just a Few Steps Away.">
-      <div ref={ref} className="mx-auto w-full max-w-5xl">
+      <div ref={ref} className="mx-auto w-full min-w-0 max-w-5xl overflow-x-clip px-2 pb-6">
         <div className="relative">
           {/* Line: on the left for phones, in the middle for larger screens */}
-          <div aria-hidden="true" className="absolute bottom-0 left-7 top-0 -ml-0.5 w-1 rounded-full bg-slate-200 md:left-1/2">
+          <div aria-hidden="true" className="absolute bottom-0 left-5 top-0 -ml-0.5 w-1 rounded-full bg-slate-200 sm:left-7 md:left-1/2">
             <motion.div
               className="h-full w-full origin-top rounded-full bg-gradient-to-b from-violet-600 via-rose-500 to-orange-500"
               style={{ scaleY: reduced ? 1 : progress }}
@@ -100,7 +100,7 @@ export default function HowItWorks() {
             )}
           </div>
 
-          <ol className="space-y-10 md:space-y-4">
+          <ol className="space-y-6 md:space-y-4">
             {steps.map(([title, text], i) => (
               <Step key={title} title={title} text={text} i={i} reduced={reduced} />
             ))}
@@ -135,7 +135,7 @@ export default function HowItWorks() {
                 transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
               />
 
-              <span className="relative flex min-h-[60px] items-center justify-between gap-6 overflow-hidden rounded-full bg-gradient-to-b from-slate-800 to-slate-950 py-2 pl-8 pr-2 text-base font-bold tracking-wide text-white sm:text-lg">
+              <span className="relative flex min-h-[60px] items-center justify-between gap-3 overflow-hidden rounded-full bg-gradient-to-b from-slate-800 to-slate-950 py-2 pl-5 sm:gap-6 sm:pl-8 pr-2 text-base font-bold tracking-wide text-white sm:text-lg">
                 <motion.span
                   aria-hidden="true"
                   className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent"
