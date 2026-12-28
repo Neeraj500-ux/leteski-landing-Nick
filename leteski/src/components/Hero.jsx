@@ -246,7 +246,7 @@ export default function Hero() {
   return (
     <MotionConfig reducedMotion="user">
       <style>{css}</style>
-      <section id="top" className="relative isolate overflow-hidden bg-[#fcfbff] px-4 py-6 text-[#100d1c] sm:px-6 sm:py-8 lg:px-16 lg:pb-10 lg:pt-3">
+      <section id="top" className="relative isolate overflow-hidden bg-[#fcfbff] px-4 py-6 text-[#100d1c] sm:px-6 sm:py-8 lg:px-10 lg:pb-10 lg:pt-3 xl:px-16">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(rgba(109,40,217,0.13)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]" />
           <div className="hx-drift absolute -right-40 -top-40 h-[500px] w-[500px] rounded-full bg-violet-300/50 blur-[100px]" />
@@ -254,7 +254,7 @@ export default function Hero() {
         </div>
 
         <div className="relative mx-auto max-w-[1200px]">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-start lg:gap-10 xl:gap-16">
             <div className="min-w-0 text-center lg:pt-5 lg:text-left">
               <motion.div {...rise(still)} className="relative mb-5 inline-flex max-w-full overflow-hidden rounded-full bg-violet-200 p-[2px] shadow-[0_8px_30px_rgba(109,40,217,0.25)]">
                 <span aria-hidden="true" className="hx-spin absolute left-1/2 top-1/2 aspect-square w-[110%] -translate-x-1/2 -translate-y-1/2 bg-[conic-gradient(transparent_55%,#7c3aed_75%,#fb923c_90%,transparent)]" />
@@ -270,11 +270,11 @@ export default function Hero() {
                 </div>
               </motion.div>
 
-              <h1 className="font-display text-[clamp(1.3rem,7vw,2.8rem)] font-extrabold leading-[1.16] tracking-[-0.04em] sm:text-[clamp(2rem,5.4vw,3.4rem)] lg:text-[clamp(1.9rem,min(3.85vw,8.4vh),3.4rem)]">
-                <motion.span {...rise(still, 0.1)} className="block whitespace-nowrap"><span className={headGradient}>Learn What You Love.</span></motion.span>
-                <motion.span {...rise(still, 0.22)} className="mt-1.5 block whitespace-nowrap"><span className={headGradient}>Teach What You Know.</span></motion.span>
-                <motion.span {...rise(still, 0.34)} className="mt-1.5 block whitespace-nowrap text-[0.88em]">
-                  <span className={`block pb-2 ${flowGradient}`}>Unlock New Opportunities.</span>
+              <h1 className="font-display text-[clamp(1.3rem,7vw,2.8rem)] font-extrabold leading-[1.16] tracking-[-0.04em] sm:text-[clamp(2rem,5.4vw,3.4rem)] lg:text-[clamp(2rem,3.6vw,3.2rem)]">
+                <motion.span {...rise(still, 0.1)} className="block whitespace-nowrap"><span className={headGradient}>Don't Pay to Learn.</span></motion.span>
+                <motion.span {...rise(still, 0.22)} className="mt-1.5 block whitespace-nowrap"><span className={headGradient}>Share What You Know,</span></motion.span>
+                <motion.span {...rise(still, 0.34)} className="mt-1.5 block whitespace-nowrap">
+                  <span className={`block pb-2 ${flowGradient}`}>Learn What You Don't.</span>
                 </motion.span>
               </h1>
 
@@ -286,10 +286,8 @@ export default function Hero() {
               />
 
               <motion.p {...rise(still, 0.45)} className="mx-auto mt-4 max-w-[580px] text-[15px] font-semibold leading-relaxed text-black sm:text-[17px] lg:mx-0">
-                Discover a smarter way to <strong className="font-extrabold text-violet-700">learn, teach and grow</strong>.
-                Connect with passionate learners and teachers, explore online courses, join{' '}
-                <strong className="font-extrabold text-black">interactive live sessions</strong> and turn
-                your knowledge into <strong className="font-extrabold text-black">meaningful opportunities</strong>.
+                Share your expertise, learn from others, and exchange skills.{' '}
+                <strong className="font-extrabold text-violet-700">No money, no payments</strong> — just learning from each other.
               </motion.p>
 
               <div className="mt-4 flex flex-wrap justify-center gap-3 lg:justify-start">
@@ -306,7 +304,7 @@ export default function Hero() {
                 ))}
               </div>
 
-              <motion.div {...rise(still, 0.8)} className="mt-5 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+              <motion.div {...rise(still, 0.8)} className="mt-5 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap lg:justify-start">
                 <button
                   type="button"
                   onClick={() => go('Learning New Skills')}
