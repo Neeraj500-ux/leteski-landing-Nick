@@ -12,7 +12,7 @@ const quick = [
   ['About Us', '#about'],
   ['Explore Skills', '#skills'],
   ['How It Works', '#how'],
-  ['Become an Instructor', '#teach'],
+  ['Become a Teacher', '#teach'],
   ['Contact Us', '#contact'],
 ]
 
@@ -39,10 +39,10 @@ const contact = [
 ]
 
 const socials = [
-  ['Instagram', Instagram, 'https://www.instagram.com/'],
-  ['Facebook', Facebook, 'https://www.facebook.com/'],
-  ['LinkedIn', Linkedin, 'https://www.linkedin.com/'],
-  ['YouTube', Youtube, 'https://www.youtube.com/'],
+  ['Instagram', Instagram, 'https://www.instagram.com/leteski_/reels/'],
+  ['Facebook', Facebook, 'https://www.facebook.com/profile.php?id=615968702625748&sk=reels_tab'],
+  ['LinkedIn', Linkedin, 'https://www.linkedin.com/company/leteski/'],
+  ['YouTube', Youtube, 'https://www.youtube.com/@leteski'],
 ]
 
 const ease = [0.22, 1, 0.36, 1]
