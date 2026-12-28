@@ -631,7 +631,7 @@ export default function Footer() {
               sm:text-[13px]
             "
           >
-            © 2026 Gizmoverse Private Limited.
+            © 2027 Gizmoverse Private Limited.
             All Rights Reserved.
           </p>
         </div>
