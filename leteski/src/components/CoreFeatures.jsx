@@ -43,7 +43,7 @@ const items = [
     title: 'Exchange Your Skills',
     text: 'Teach something you know in exchange for learning something new. Discover the power of collaborative, knowledge-driven learning.',
     cta: 'Explore Skill Exchange',
-    href: '#exchange',
+    href: links.categories,
     accent: '#0284c7',
     dark: '#075985',
     tint: '#eef8ff',
