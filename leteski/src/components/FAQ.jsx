@@ -17,19 +17,6 @@ const qa = [
 const colors = ['#6d28d9', '#0369a1', '#be123c', '#047857', '#c2410c', '#b45309']
 const ease = [0.22, 1, 0.36, 1]
 
-// "on Leteski" ko question me highlight karta hai
-function Question({ text }) {
-  const [before, after] = text.split('on Leteski')
-  if (after === undefined) return text
-  return (
-    <>
-      {before}
-      <span className="whitespace-nowrap font-extrabold text-black">on Leteski</span>
-      {after}
-    </>
-  )
-}
-
 export default function FAQ() {
   const [open, setOpen] = useState(0)
 
@@ -54,9 +41,9 @@ export default function FAQ() {
                   style={{ borderColor: on ? color : 'transparent', boxShadow: on ? `0 24px 40px -24px ${color}99` : '0 8px 24px -18px #1e1b4b55' }}
                 >
                   <h3>
-                    <button type="button" id={`faq-q-${i}`} aria-expanded={on} aria-controls={`faq-a-${i}`} onClick={() => setOpen(on ? -1 : i)} className="group flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-bold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-violet-600 sm:px-6 sm:text-lg">
+                    <button type="button" id={`faq-q-${i}`} aria-expanded={on} aria-controls={`faq-a-${i}`} onClick={() => setOpen(on ? -1 : i)} className="group flex min-h-[64px] w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm font-bold text-black focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-violet-600 sm:px-6 sm:text-lg">
                       <span className="min-w-0 transition-transform duration-300 group-hover:translate-x-1">
-                        <Question text={q} />
+                        {q}
                       </span>
                       <motion.span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" initial={false} animate={{ rotate: on ? 135 : 0, backgroundColor: on ? color : '#f1f5f9', color: on ? '#ffffff' : '#0f172a' }} transition={{ type: 'spring', stiffness: 220, damping: 16 }}>
                         <Plus size={20} />
