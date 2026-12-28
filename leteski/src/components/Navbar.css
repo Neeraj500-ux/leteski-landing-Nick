@@ -1,0 +1,25 @@
+/* Navbar hero ke upar float karta hai, isliye hero me upar jagah */
+#top { padding-top: 7rem !important; scroll-margin-top: 0 }
+@media (min-width: 640px) { #top { padding-top: 7.75rem !important } }
+@keyframes nx-spin { to { transform: rotate(360deg) } }
+@keyframes nx-shine { 0%,65% { transform: translateX(-160%) skewX(-20deg) } 100% { transform: translateX(520%) skewX(-20deg) } }
+.nx-shell { max-width: 1280px; transition: max-width .45s ease-out }
+.nx-compact .nx-shell { max-width: 880px }
+.nx-compact nav { height: 60px }
+.nx-action { transition: transform .18s ease-out }
+.nx-progress { transform: scaleX(0) }
+@supports (animation-timeline: scroll()) {
+  @keyframes nx-progress { to { transform: scaleX(1) } }
+  .nx-progress { animation: nx-progress linear both; animation-timeline: scroll(root) }
+}
+.nx-spin { animation: nx-spin 6s linear infinite }
+.nx-shine { animation: nx-shine 3.8s ease-in-out infinite }
+@media (max-width: 767px) {
+  .nx-spin { animation: none }
+  .nx-shine { display: none }
+  .nx-shell nav { backdrop-filter: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-spin { animation: none }
+  .nx-shine { display: none }
+}

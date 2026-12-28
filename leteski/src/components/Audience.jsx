@@ -1,5 +1,6 @@
+import { useReducedMotion } from '../useReducedMotion'
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useInView } from 'framer-motion'
 import { Section } from './ui'
 
 const who = [

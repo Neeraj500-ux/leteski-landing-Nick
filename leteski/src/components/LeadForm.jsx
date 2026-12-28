@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { MotionConfig, motion } from 'framer-motion'
 import { ArrowRight, Check, LayoutGrid, Mail, Phone, Sparkles, User } from 'lucide-react'
-import { Section } from './ui'
+import { getSelection, Section } from './ui'
 import { cats } from './SkillCategories'
+import { links } from '../links'
 
 const interests = ['Learning New Skills', 'Become an Instructor', 'Exchanging Skills', 'General Enquiry']
 const blank = { name: '', email: '', mobile: '', interest: '', category: '' }
@@ -39,7 +40,8 @@ export default function LeadForm() {
   const [sent, setSent] = useState(false)
 
   useEffect(() => {
-    const h = (e) => set((o) => ({ ...o, interest: e.detail.interest || o.interest, category: e.detail.category || o.category }))
+    const h = () => set((o) => ({ ...o, ...getSelection() }))
+    h()
     addEventListener('lead', h)
     return () => removeEventListener('lead', h)
   }, [])
@@ -101,7 +103,7 @@ export default function LeadForm() {
 
             <motion.label {...rise(5)} className="flex gap-3 text-sm leading-relaxed text-slate-600 sm:col-span-2">
               <input type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-violet-600" />
-              <span>I agree to be contacted regarding Leteski's services and learning opportunities, in accordance with the <a className="font-bold text-violet-700 underline" href="https://www.gizmoverse.org">Privacy Policy</a>.</span>
+              <span>I agree to be contacted regarding Leteski's services and learning opportunities, in accordance with the <a className="font-bold text-violet-700 underline" href={links.privacy}>Privacy Policy</a>.</span>
             </motion.label>
 
             <motion.div {...rise(6)} className="sm:col-span-2">

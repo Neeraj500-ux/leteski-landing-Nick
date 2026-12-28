@@ -1,0 +1,61 @@
+.leteski-footer .lf-link {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+  transition: color .35s ease, transform .35s ease;
+}
+
+.leteski-footer .lf-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    #fbbf24,
+    transparent
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s cubic-bezier(.22,1,.36,1);
+}
+
+.leteski-footer .lf-link:hover {
+  color: #fbbf24;
+  transform: translateX(4px);
+}
+
+.leteski-footer .lf-link:hover::after,
+.leteski-footer .lf-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.leteski-footer .lf-column {
+  min-width: 0;
+}
+
+.leteski-footer .lf-column:hover .lf-line {
+  transform: scaleX(1);
+}
+
+.leteski-footer .lf-line {
+  transform: scaleX(.4);
+  transform-origin: left;
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leteski-footer *,
+  .leteski-footer *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .leteski-footer .lf-link:hover {
+    transform: none;
+  }
+}

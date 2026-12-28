@@ -1,0 +1,19 @@
+@keyframes ad-rise { from { opacity: 0; transform: translateY(24px) } }
+@keyframes ad-pop { from { opacity: 0; transform: translateX(20px) scale(.7) } }
+@keyframes ad-float { 50% { transform: translateY(-10px) } }
+@keyframes ad-spin { to { transform: translate(-50%,-50%) rotate(360deg) } }
+@keyframes ad-ping { from { opacity: .7 } to { transform: scale(2); opacity: 0 } }
+@keyframes ad-shine { 0% { left: -30% } 45%,100% { left: 130% } }
+.ad-wait .ad-rise { opacity: 0 }
+.ad-show .ad-rise { animation: ad-rise .7s cubic-bezier(.22,1,.36,1) both }
+.ad-pop { animation: ad-pop .35s ease both }
+.ad-float { animation: ad-float 5s ease-in-out infinite }
+.ad-spin { animation: ad-spin 18s linear infinite }
+.ad-ping { animation: ad-ping 2.4s ease-out infinite }
+.ad-shine { animation: ad-shine 3.4s ease-in-out infinite }
+.ad-wait :is(.ad-float,.ad-spin,.ad-ping,.ad-shine) { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) {
+  .ad-wait .ad-rise { opacity: 1 }
+  .ad-show .ad-rise, .ad-pop, .ad-float, .ad-spin, .ad-ping, .ad-shine { animation: none }
+  .ad-ping, .ad-shine { display: none }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { GraduationCap, Users, Repeat2, ArrowRight } from 'lucide-react'
-import { Section, go } from './ui'
+import { Section } from './ui'
+import { links } from '../links'
 
 const points = [
   ['Learn', 'Explore new skills with people and teachers who share practical knowledge.', GraduationCap],
@@ -11,31 +12,13 @@ const points = [
 const intro =
   'Leteski helps learners and teachers connect in a flexible, interactive space. Whether you want to build a career skill, teach what you know or exchange expertise, Leteski makes it easier to start.'
 
-// Pure CSS animations: framer-motion se halki aur smooth
-const css = `
-@keyframes ab-spin { to { transform: rotate(360deg) } }
-@keyframes ab-ripple { from { transform: scale(1); opacity: .6 } to { transform: scale(1.9); opacity: 0 } }
-@keyframes ab-pop { from { transform: scale(.7) rotate(-20deg); opacity: 0 } }
-@keyframes ab-bar { from { transform: scaleX(0) } }
-.ab-spin { animation: ab-spin 18s linear infinite }
-.ab-ripple { animation: ab-ripple 2.8s ease-out infinite }
-.ab-pop { animation: ab-pop .45s cubic-bezier(.22,1.4,.36,1) both }
-.ab-bar { animation: ab-bar 4s linear both }
-.ab-idle .ab-spin, .ab-idle .ab-ripple { animation-play-state: paused }
-@media (prefers-reduced-motion: reduce) {
-  .ab-spin, .ab-ripple, .ab-pop, .ab-bar { animation: none }
-  .ab-ripple { display: none }
-  .ab-turn { transition: none !important }
-}
-`
-
 export default function About() {
   const ref = useRef(null)
   const orbit = useRef(null)
   const [inView, setInView] = useState(false)
   const [step, setStep] = useState(0) // sirf badhta hai, orbit ulta nahi ghoomta
   const [paused, setPaused] = useState(false)
-  const [reduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [reduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   const active = step % points.length
   const playing = inView && !paused && !reduced
   const [activeTitle, , ActiveIcon] = points[active]
@@ -76,7 +59,6 @@ export default function About() {
       title="About Leteski"
       intro="A community-powered platform where people learn, teach and exchange skills."
     >
-      <style>{css}</style>
       <div
         ref={ref}
         className={`${inView ? '' : 'ab-idle'} grid items-center gap-6 overflow-hidden rounded-3xl border border-violet-100 bg-[radial-gradient(circle_at_0%_0%,rgba(196,181,253,0.45),transparent_45%),radial-gradient(circle_at_100%_100%,rgba(252,211,77,0.35),transparent_45%)] bg-white p-4 shadow-[0_30px_70px_-40px_rgba(76,29,149,0.45)] sm:rounded-[2rem] sm:p-8 lg:grid-cols-2 lg:gap-10 lg:p-10`}
@@ -170,16 +152,15 @@ export default function About() {
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={() => go('Learning New Skills')}
+          <a
+            href={links.home}
             className="group mt-6 flex min-h-[52px] w-full items-center justify-between gap-4 rounded-full bg-gradient-to-r from-violet-700 to-slate-950 py-2 pl-6 pr-2 text-sm font-bold text-white shadow-xl shadow-violet-700/30 transition hover:-translate-y-1 active:scale-95 sm:mx-auto sm:w-fit lg:mx-0"
           >
             Explore Leteski
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-950 transition-transform group-hover:-rotate-45">
               <ArrowRight aria-hidden="true" size={18} />
             </span>
-          </button>
+          </a>
         </div>
       </div>
     </Section>

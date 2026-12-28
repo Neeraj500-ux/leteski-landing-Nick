@@ -1,7 +1,7 @@
+import { useReducedMotion } from '../useReducedMotion'
 
 import {
   motion,
-  useReducedMotion,
   useMotionValue,
   useMotionTemplate,
   useSpring,
@@ -14,7 +14,8 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 
-import { Section, go, jump } from './ui'
+import { Section } from './ui'
+import { links } from '../links'
 
 const items = [
   {
@@ -22,7 +23,7 @@ const items = [
     title: 'Learn New Skills',
     text: 'Explore subjects that match your interests, connect with teachers and develop practical skills through online courses and interactive sessions.',
     cta: 'Explore Skills',
-    action: () => jump('skills'),
+    href: '#skills',
     accent: '#7c3aed',
     dark: '#5b21b6',
     tint: '#f5f0ff',
@@ -32,7 +33,7 @@ const items = [
     title: 'Teach & Earn',
     text: 'Turn your experience and expertise into earning opportunities. Share your knowledge, conduct online sessions and connect with people who want to learn from you.',
     cta: 'Start Teaching',
-    action: () => go('Becoming a Teacher'),
+    href: links.teach,
     accent: '#d97706',
     dark: '#92400e',
     tint: '#fff7e8',
@@ -42,7 +43,7 @@ const items = [
     title: 'Exchange Your Skills',
     text: 'Teach something you know in exchange for learning something new. Discover the power of collaborative, knowledge-driven learning.',
     cta: 'Explore Skill Exchange',
-    action: () => jump('exchange'),
+    href: '#exchange',
     accent: '#0284c7',
     dark: '#075985',
     tint: '#eef8ff',
@@ -61,12 +62,11 @@ const ease = [0.22, 1, 0.36, 1]
 ============================== */
 
 function FeatureButton({ item, index, reduced }) {
-  const { cta, action, accent, dark } = item
+  const { cta, href, accent, dark } = item
 
   return (
-    <motion.button
-      type="button"
-      onClick={action}
+    <motion.a
+      href={href}
       whileTap={reduced ? undefined : { scale: 0.97 }}
       className="
         group/btn relative isolate
@@ -190,7 +190,7 @@ function FeatureButton({ item, index, reduced }) {
           style={{ color: accent }}
         />
       </span>
-    </motion.button>
+    </motion.a>
   )
 }
 

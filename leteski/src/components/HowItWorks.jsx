@@ -1,10 +1,12 @@
+import { useReducedMotion } from '../useReducedMotion'
 import { useRef } from 'react'
 import {
-  motion, useInView, useMotionTemplate, useMotionValue, useReducedMotion,
+  motion, useInView, useMotionTemplate, useMotionValue,
   useScroll, useSpring, useTransform,
 } from 'framer-motion'
 import { ArrowRight, Compass, Repeat2, Rocket, UserPlus } from 'lucide-react'
-import { Section, go } from './ui'
+import { Section } from './ui'
+import { links } from '../links'
 
 const steps = [
   ['Join Leteski', 'Create your profile and begin your learning journey.', UserPlus, '#7c3aed'],
@@ -189,9 +191,8 @@ export default function HowItWorks() {
               animate={live ? { opacity: [0.25, 0.55, 0.25], scale: [1, 1.08, 1] } : undefined}
               transition={loop(2.4)}
             />
-            <button
-              type="button"
-              onClick={() => go()}
+            <a
+              href={links.signup}
               className="group relative flex min-h-[60px] w-full items-center justify-between gap-6 overflow-hidden rounded-full border-2 border-black bg-black py-2 transition-colors duration-300 hover:text-black pl-8 pr-2 text-base font-bold text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:text-lg"
             >
               {/* White fill rises on hover */}
@@ -207,7 +208,7 @@ export default function HowItWorks() {
               <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:bg-black group-hover:text-white group-hover:-rotate-45">
                 <ArrowRight size={22} />
               </span>
-            </button>
+            </a>
           </motion.div>
         </div>
       </div>

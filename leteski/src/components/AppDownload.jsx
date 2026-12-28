@@ -12,29 +12,6 @@ const features = [
 const headline = 'Your Next Opportunity Fits in Your Pocket.'.split(' ')
 const motto = ['Learn From Anywhere.', 'Teach Anywhere.', 'Grow Everywhere.']
 
-// CSS animations: framer-motion se halki, isliye phone par smooth
-const css = `
-@keyframes ad-rise { from { opacity: 0; transform: translateY(24px) } }
-@keyframes ad-pop { from { opacity: 0; transform: translateX(20px) scale(.7) } }
-@keyframes ad-float { 50% { transform: translateY(-10px) } }
-@keyframes ad-spin { to { transform: translate(-50%,-50%) rotate(360deg) } }
-@keyframes ad-ping { from { opacity: .7 } to { transform: scale(2); opacity: 0 } }
-@keyframes ad-shine { 0% { left: -30% } 45%,100% { left: 130% } }
-.ad-wait .ad-rise { opacity: 0 }
-.ad-show .ad-rise { animation: ad-rise .7s cubic-bezier(.22,1,.36,1) both }
-.ad-pop { animation: ad-pop .35s ease both }
-.ad-float { animation: ad-float 5s ease-in-out infinite }
-.ad-spin { animation: ad-spin 18s linear infinite }
-.ad-ping { animation: ad-ping 2.4s ease-out infinite }
-.ad-shine { animation: ad-shine 3.4s ease-in-out infinite }
-.ad-wait :is(.ad-float,.ad-spin,.ad-ping,.ad-shine) { animation-play-state: paused }
-@media (prefers-reduced-motion: reduce) {
-  .ad-wait .ad-rise { opacity: 1 }
-  .ad-show .ad-rise, .ad-pop, .ad-float, .ad-spin, .ad-ping, .ad-shine { animation: none }
-  .ad-ping, .ad-shine { display: none }
-}
-`
-
 const delay = (s) => ({ animationDelay: `${s}s` })
 
 // seen: ek baar dikh gaya, visible: abhi screen par hai
@@ -93,7 +70,7 @@ function Phone() {
                 {[0, 1].map((n) => (
                   <span key={n} aria-hidden="true" style={delay(n * 1.2)} className="ad-ping absolute top-12 h-16 w-16 rounded-2xl border-2 border-white/60" />
                 ))}
-                <img src="/logo.png" alt="Leteski app icon" width="64" height="64" loading="lazy" decoding="async" className="relative h-16 w-16 rounded-2xl bg-white shadow-lg" />
+                <img src="/logo-64.webp" srcSet="/logo-128.webp 2x" alt="Leteski app icon" width="64" height="64" loading="lazy" decoding="async" className="relative h-16 w-16 rounded-2xl bg-white shadow-lg" />
                 <span className="mt-3 text-lg font-extrabold">Leteski</span>
               </div>
 
@@ -132,7 +109,6 @@ export default function AppDownload() {
 
   return (
     <Section id="app">
-      <style>{css}</style>
       <div className="relative mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-6 overflow-hidden rounded-3xl border border-white bg-[radial-gradient(circle_at_0%_0%,#ddd6fe99,transparent_45%),radial-gradient(circle_at_100%_100%,#fecdd380,transparent_45%)] bg-white px-4 py-8 text-center shadow-[0_50px_100px_-50px_#7c3aed66] ring-1 ring-violet-100 sm:rounded-[2rem] sm:px-10 sm:py-14 md:grid-cols-[3fr_2fr] md:text-left">
         <div ref={ref} className={`${visible ? '' : 'ad-wait'} ${seen ? 'ad-show' : ''} min-w-0`}>
           <p className="ad-rise inline-block rounded-full bg-white px-4 py-2 text-xs font-bold text-violet-700 shadow-sm ring-1 ring-violet-100 sm:text-sm">Learning that goes wherever you go</p>

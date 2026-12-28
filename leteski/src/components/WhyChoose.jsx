@@ -1,4 +1,5 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { useReducedMotion } from '../useReducedMotion'
+import { motion } from 'framer-motion'
 
 import { Section } from './ui'
 
@@ -54,86 +55,6 @@ const cards = [
   ],
 ]
 
-const styles = `
-  .why-bento .wb-card {
-    --x: 85%;
-    --y: 0%;
-    position: relative;
-    padding: 1.5px;
-    border-radius: 28px;
-    background:
-      radial-gradient(320px circle at var(--x) var(--y), var(--accent), transparent 70%),
-      #e5e7eb;
-    transition: box-shadow .4s ease;
-  }
-
-  .why-bento .wb-card:hover {
-    box-shadow: 0 28px 50px -30px var(--accent);
-  }
-
-  .why-bento .wb-surface {
-    position: relative;
-    overflow: hidden;
-    height: 100%;
-    border-radius: 26.5px;
-    background:
-      radial-gradient(420px circle at var(--x) var(--y), var(--tint), transparent 75%),
-      linear-gradient(160deg, #ffffff 45%, var(--tint) 160%);
-  }
-
-  .why-bento .wb-icon {
-    color: var(--accent);
-    background: var(--tint);
-    box-shadow: inset 0 0 0 1px #ffffff, 0 10px 22px -12px var(--accent);
-    transition: color .35s, background .35s, transform .35s;
-  }
-
-  .why-bento .wb-card:hover .wb-icon {
-    color: #ffffff;
-    background: var(--accent);
-    transform: rotate(-6deg) scale(1.08);
-  }
-
-  .why-bento .wb-mark {
-    position: absolute;
-    right: -28px;
-    bottom: -32px;
-    color: var(--accent);
-    opacity: .07;
-    transition: transform .6s ease, opacity .4s;
-  }
-
-  .why-bento .wb-card:hover .wb-mark {
-    opacity: .13;
-    transform: translate(-14px, -12px) rotate(-8deg);
-  }
-
-  /* Phone: compact card, solid icon aur side me accent colour */
-  @media (max-width: 639px) {
-    .why-bento .wb-card {
-      border-radius: 20px;
-      padding: 1px 1px 1px 5px;
-      background: var(--accent);
-      box-shadow: 0 12px 24px -18px var(--accent);
-    }
-    .why-bento .wb-surface {
-      border-radius: 16px 19px 19px 16px;
-      background: linear-gradient(115deg, #ffffff 35%, var(--tint));
-    }
-    .why-bento .wb-icon {
-      color: #ffffff;
-      background: var(--accent);
-    }
-    .why-bento .wb-mark { display: none; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .why-bento * { transition: none !important; }
-    .why-bento .wb-card:hover .wb-icon,
-    .why-bento .wb-card:hover .wb-mark { transform: none; }
-  }
-`
-
 function Icon({ d, className }) {
   return (
     <svg
@@ -168,8 +89,6 @@ export default function WhyChoose() {
       id="why"
       title="Built for Curious Minds and Ambitious People."
     >
-      <style>{styles}</style>
-
       <ul className="why-bento mx-auto grid w-full max-w-7xl list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5">
         {cards.map(([title, text, color, tint, span, icon], index) => (
           <motion.li

@@ -1,5 +1,6 @@
+import { useReducedMotion } from '../useReducedMotion'
 import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion, useSpring } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion, useInView, useSpring } from 'framer-motion'
 import { Video, MessageCircle, Users, Globe, Wrench, ArrowRight, Play, Pause, Check, Mic, Hand } from 'lucide-react'
 import { Section, go } from './ui'
 

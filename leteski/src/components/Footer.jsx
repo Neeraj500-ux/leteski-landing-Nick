@@ -1,27 +1,28 @@
+import { useReducedMotion } from '../useReducedMotion'
 
 import { useRef } from 'react'
 import {
   motion,
   useInView,
-  useReducedMotion,
 } from 'framer-motion'
 import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react'
+import { links } from '../links'
 
 const quick = [
   ['Home', '#top'],
-  ['About Us', '#about'],
+  ['About Us', links.about],
   ['Explore Skills', '#skills'],
-  ['How It Works', '#how'],
-  ['Become a Teacher', '#teach'],
-  ['Contact Us', '#contact'],
+  ['How It Works', links.home],
+  ['Become a Teacher', links.teach],
+  ['Contact Us', links.contact],
 ]
 
 const legal = [
-  'Privacy Policy',
-  'Terms & Conditions',
-  'Refund & Cancellation Policy',
-  'Community Guidelines',
-].map((x) => [x, 'https://www.gizmoverse.org'])
+  ['Privacy Policy', links.privacy],
+  ['Terms & Conditions', 'https://www.gizmoverse.org'],
+  ['Refund & Cancellation Policy', 'https://www.gizmoverse.org'],
+  ['Community Guidelines', 'https://www.gizmoverse.org'],
+]
 
 const contact = [
   [
@@ -29,8 +30,8 @@ const contact = [
     'mailto:gizmoverseprivatelimited@gmail.com',
   ],
   [
-    '+91 98185 98508',
-    'tel:+919818598508',
+    '+91 93110 28585',
+    'tel:+919311028585',
   ],
   [
     'www.gizmoverse.org',
@@ -47,69 +48,6 @@ const socials = [
 
 const ease = [0.22, 1, 0.36, 1]
 
-const styles = `
-  .leteski-footer .lf-link {
-    position: relative;
-    display: inline-block;
-    max-width: 100%;
-    color: #cbd5e1;
-    overflow-wrap: anywhere;
-    transition: color .35s ease, transform .35s ease;
-  }
-
-  .leteski-footer .lf-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -3px;
-    width: 100%;
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      #fbbf24,
-      transparent
-    );
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .45s cubic-bezier(.22,1,.36,1);
-  }
-
-  .leteski-footer .lf-link:hover {
-    color: #fbbf24;
-    transform: translateX(4px);
-  }
-
-  .leteski-footer .lf-link:hover::after,
-  .leteski-footer .lf-link:focus-visible::after {
-    transform: scaleX(1);
-  }
-
-  .leteski-footer .lf-column {
-    min-width: 0;
-  }
-
-  .leteski-footer .lf-column:hover .lf-line {
-    transform: scaleX(1);
-  }
-
-  .leteski-footer .lf-line {
-    transform: scaleX(.4);
-    transform-origin: left;
-    transition: transform .6s cubic-bezier(.22,1,.36,1);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .leteski-footer *,
-    .leteski-footer *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-
-    .leteski-footer .lf-link:hover {
-      transform: none;
-    }
-  }
-`
 
 /* =====================================
    PREMIUM FOOTER COLUMN
@@ -351,8 +289,6 @@ export default function Footer() {
         sm:px-6 lg:px-10
       "
     >
-      <style>{styles}</style>
-
       <FooterBackground live={live} />
 
       {/* Animated top gradient border */}

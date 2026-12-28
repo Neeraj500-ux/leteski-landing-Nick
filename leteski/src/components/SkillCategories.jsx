@@ -1,10 +1,10 @@
+import { useReducedMotion } from '../useReducedMotion'
 
 import { useEffect, useRef, useState } from 'react'
 
 import {
   motion,
   useInView,
-  useReducedMotion,
 } from 'framer-motion'
 
 import {
@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 
 import { Section, go } from './ui'
+import { links } from '../links'
 
 export const cats = [
   [Bot, 'Artificial Intelligence', 'Explore AI concepts, tools and emerging technologies.'],
@@ -487,9 +488,8 @@ function SkillCard({
 function ExploreButton({ reduced, inView }) {
   return (
     <div className="mt-7 flex justify-center sm:mt-10">
-      <motion.button
-        type="button"
-        onClick={() => go('Learning New Skills')}
+      <motion.a
+        href={links.categories}
         whileHover={
           reduced ? undefined : { y: -3 }
         }
@@ -591,7 +591,7 @@ function ExploreButton({ reduced, inView }) {
             />
           </motion.span>
         </span>
-      </motion.button>
+      </motion.a>
     </div>
   )
 }

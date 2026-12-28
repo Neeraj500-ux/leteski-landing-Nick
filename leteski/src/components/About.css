@@ -1,0 +1,14 @@
+@keyframes ab-spin { to { transform: rotate(360deg) } }
+@keyframes ab-ripple { from { transform: scale(1); opacity: .6 } to { transform: scale(1.9); opacity: 0 } }
+@keyframes ab-pop { from { transform: scale(.7) rotate(-20deg); opacity: 0 } }
+@keyframes ab-bar { from { transform: scaleX(0) } }
+.ab-spin { animation: ab-spin 18s linear infinite }
+.ab-ripple { animation: ab-ripple 2.8s ease-out infinite }
+.ab-pop { animation: ab-pop .45s cubic-bezier(.22,1.4,.36,1) both }
+.ab-bar { animation: ab-bar 4s linear both }
+.ab-idle .ab-spin, .ab-idle .ab-ripple { animation-play-state: paused }
+@media (prefers-reduced-motion: reduce) {
+  .ab-spin, .ab-ripple, .ab-pop, .ab-bar { animation: none }
+  .ab-ripple { display: none }
+  .ab-turn { transition: none !important }
+}
