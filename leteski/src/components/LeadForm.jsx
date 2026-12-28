@@ -5,6 +5,8 @@ import { getSelection, Section } from './ui'
 import { cats } from './SkillCategories'
 import { links } from '../links'
 
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzhVD-ckb5kosgzcxhyN5Kdif_LTSfFdW_YLeBgK1y6L_C6mrS1q8YYEBQakldrxPM3/exec'
+
 const interests = ['Learning New Skills', 'Become an Instructor', 'Exchanging Skills', 'General Enquiry']
 const blank = { name: '', email: '', mobile: '', interest: '', category: '' }
 
@@ -37,7 +39,7 @@ function Field({ i, icon: Icon, title, done, wide, children }) {
 
 export default function LeadForm() {
   const [v, set] = useState(blank)
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
 
   useEffect(() => {
     const h = () => set((o) => ({ ...o, ...getSelection() }))
@@ -53,15 +55,28 @@ export default function LeadForm() {
     className: input,
     onChange: (e) => {
       set({ ...v, [k]: e.target.value })
-      setSent(false)
+      setStatus((s) => (s === 'sending' ? s : 'idle'))
     },
   })
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    const body = Object.entries(v).map(([k, x]) => `${k}: ${x}`).join('\n') + '\nConsent: yes'
-    location.href = `mailto:gizmoverseprivatelimited@gmail.com?subject=Leteski enquiry&body=${encodeURIComponent(body)}`
-    setSent(true)
+    if (status === 'sending') return
+    setStatus('sending')
+    try {
+      const res = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: new URLSearchParams({ ...v, consent: 'yes' }),
+      })
+      const data = await res.json()
+      if (data.result !== 'success') throw new Error(data.message)
+      set(blank)
+      e.target.reset() // unticks the consent box
+      setStatus('success')
+    } catch (err) {
+      console.error(err)
+      setStatus('error')
+    }
   }
 
   const filled = Object.values(v).filter(Boolean).length
@@ -107,19 +122,24 @@ export default function LeadForm() {
             </motion.label>
 
             <motion.div {...rise(6)} className="sm:col-span-2">
-              <motion.button type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full border-2 border-black bg-black py-2 pl-6 pr-2 text-base font-bold text-white shadow-xl shadow-black/25 transition-colors duration-300 hover:text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:pl-8 sm:text-lg">
+              <motion.button type="submit" disabled={status === 'sending'} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }} className="group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full border-2 border-black bg-black py-2 pl-6 pr-2 text-base font-bold text-white shadow-xl shadow-black/25 transition-colors duration-300 hover:text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black disabled:cursor-wait disabled:opacity-60 sm:pl-8 sm:text-lg">
                 <span aria-hidden="true" className="absolute inset-0 translate-y-full bg-white transition-transform duration-300 group-hover:translate-y-0 motion-reduce:transition-none" />
-                <span className="relative">Get Started Now</span>
+                <span className="relative">{status === 'sending' ? 'Sending...' : 'Get Started Now'}</span>
                 <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:-rotate-45 group-hover:bg-black group-hover:text-white">
                   <ArrowRight size={22} />
                 </span>
               </motion.button>
             </motion.div>
 
-            {sent && (
+            {status === 'success' && (
               <motion.p role="status" initial={{ opacity: 0, y: 12, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="rounded-2xl bg-emerald-50 p-4 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200 sm:col-span-2">
-                Your email app should open with your details. Press send there to finish.
+                Thank you! Your details have been sent.
               </motion.p>
+            )}
+            {status === 'error' && (
+              <p role="alert" className="rounded-2xl bg-rose-50 p-4 text-sm font-bold text-rose-800 ring-1 ring-rose-200 sm:col-span-2">
+                Something went wrong. Please try again.
+              </p>
             )}
           </form>
         </div>
