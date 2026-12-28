@@ -285,11 +285,11 @@ export default function Hero() {
                 className="hx-flow mx-auto mt-3 h-[3px] rounded-full bg-[linear-gradient(90deg,#301264,#7c3aed,#fb923c,#301264)] lg:mx-0"
               />
 
-              <motion.p {...rise(still, 0.45)} className="mx-auto mt-4 max-w-[580px] text-[15px] font-semibold leading-relaxed text-[#332d43] sm:text-[17px] lg:mx-0">
+              <motion.p {...rise(still, 0.45)} className="mx-auto mt-4 max-w-[580px] text-[15px] font-semibold leading-relaxed text-black sm:text-[17px] lg:mx-0">
                 Discover a smarter way to <strong className="font-extrabold text-violet-700">learn, teach and grow</strong>.
                 Connect with passionate learners and instructors, explore online courses, join{' '}
-                <strong className="font-extrabold text-violet-700">interactive live sessions</strong> and turn
-                your knowledge into <strong className="font-extrabold text-orange-600">meaningful opportunities</strong>.
+                <strong className="font-extrabold text-black">interactive live sessions</strong> and turn
+                your knowledge into <strong className="font-extrabold text-black">meaningful opportunities</strong>.
               </motion.p>
 
               <div className="mt-4 flex flex-wrap justify-center gap-3 lg:justify-start">
