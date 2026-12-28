@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { MotionConfig, motion } from 'framer-motion'
 import { ArrowRight, Check, LayoutGrid, Mail, Phone, Sparkles, User } from 'lucide-react'
 import { getSelection, Section } from './ui'
@@ -37,9 +38,78 @@ function Field({ i, icon: Icon, title, done, wide, children }) {
   )
 }
 
+// Full-screen thank-you view, shown after a successful submit
+function ThankYou({ name, onClose }) {
+  const button = useRef(null)
+  const close = useRef(onClose)
+  close.current = onClose
+
+  useEffect(() => {
+    const before = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    button.current?.focus()
+    // Only one control on this screen, so Tab stays on it
+    const onKey = (e) => {
+      if (e.key === 'Escape') close.current()
+      if (e.key === 'Tab') {
+        e.preventDefault()
+        button.current?.focus()
+      }
+    }
+    addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = before
+      removeEventListener('keydown', onKey)
+    }
+  }, [])
+
+  return createPortal(
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="thank-you-title"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="fixed inset-0 z-[100] overflow-y-auto bg-gradient-to-br from-violet-50 via-white to-amber-50"
+      >
+        <div className="flex min-h-full flex-col items-center justify-center px-6 py-10 text-center">
+          <motion.div
+            aria-hidden="true"
+            initial={{ scale: 0, rotate: -45 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: 160, damping: 12, delay: 0.15 }}
+            className="grid h-24 w-24 place-items-center rounded-full bg-emerald-500 text-white shadow-xl shadow-emerald-500/30 sm:h-32 sm:w-32"
+          >
+            <Check className="h-12 w-12 sm:h-16 sm:w-16" strokeWidth={3} />
+          </motion.div>
+
+          <h2 id="thank-you-title" className="mt-8 max-w-2xl break-words text-3xl font-extrabold text-slate-900 sm:text-5xl">
+            Thank you{name ? `, ${name}` : ''}!
+          </h2>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600 sm:text-lg">
+            Your details have been sent to Leteski.
+          </p>
+
+          <button
+            ref={button}
+            type="button"
+            onClick={onClose}
+            className="mt-8 min-h-[56px] w-full max-w-xs rounded-full bg-black px-8 text-base font-bold text-white transition hover:bg-violet-700 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black"
+          >
+            Back to website
+          </button>
+        </div>
+      </motion.div>
+    </MotionConfig>,
+    document.body
+  )
+}
+
 export default function LeadForm() {
   const [v, set] = useState(blank)
   const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [name, setName] = useState('')
 
   useEffect(() => {
     const h = () => set((o) => ({ ...o, ...getSelection() }))
@@ -63,6 +133,7 @@ export default function LeadForm() {
     e.preventDefault()
     if (status === 'sending') return
     setStatus('sending')
+    const form = e.target
     try {
       const res = await fetch(SCRIPT_URL, {
         method: 'POST',
@@ -70,8 +141,9 @@ export default function LeadForm() {
       })
       const data = await res.json()
       if (data.result !== 'success') throw new Error(data.message)
+      setName(v.name.trim().split(' ')[0])
       set(blank)
-      e.target.reset() // unticks the consent box
+      form.reset() // unticks the consent box
       setStatus('success')
     } catch (err) {
       console.error(err)
@@ -131,11 +203,6 @@ export default function LeadForm() {
               </motion.button>
             </motion.div>
 
-            {status === 'success' && (
-              <motion.p role="status" initial={{ opacity: 0, y: 12, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} className="rounded-2xl bg-emerald-50 p-4 text-sm font-bold text-emerald-800 ring-1 ring-emerald-200 sm:col-span-2">
-                Thank you! Your details have been sent.
-              </motion.p>
-            )}
             {status === 'error' && (
               <p role="alert" className="rounded-2xl bg-rose-50 p-4 text-sm font-bold text-rose-800 ring-1 ring-rose-200 sm:col-span-2">
                 Something went wrong. Please try again.
@@ -144,6 +211,8 @@ export default function LeadForm() {
           </form>
         </div>
       </MotionConfig>
+
+      {status === 'success' && <ThankYou name={name} onClose={() => setStatus('idle')} />}
     </Section>
   )
 }
