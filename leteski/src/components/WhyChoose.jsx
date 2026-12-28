@@ -23,7 +23,7 @@ const rows = [
   ],
   [
     'Interactive Experiences',
-    'Connect with instructors through online learning sessions.',
+    'Connect with teachers through online learning sessions.',
     '#be123c',
     '#fff1f4',
   ],

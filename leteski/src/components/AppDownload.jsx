@@ -119,7 +119,7 @@ export default function AppDownload() {
               ))}
             </motion.h2>
 
-            <motion.p {...rise(0.2)} className="mx-auto max-w-xl text-sm leading-relaxed text-slate-600 sm:text-lg md:mx-0">Discover skills, connect with instructors and explore learning opportunities directly from your smartphone. Download Leteski and take the first step towards a more skilled, connected and empowered future.</motion.p>
+            <motion.p {...rise(0.2)} className="mx-auto max-w-xl text-sm leading-relaxed text-slate-600 sm:text-lg md:mx-0">Discover skills, connect with teachers and explore learning opportunities directly from your smartphone. Download Leteski and take the first step towards a more skilled, connected and empowered future.</motion.p>
 
             <motion.div {...rise(0.3)} className="mt-7">
               <motion.a href={PLAY_URL} target="_blank" rel="noreferrer" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }} className="group relative flex min-h-[60px] w-full items-center justify-between gap-2 overflow-hidden rounded-full bg-black py-2 pl-4 pr-2 text-sm font-bold text-white shadow-xl shadow-black/30 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:inline-flex sm:w-auto sm:gap-5 sm:pl-7 sm:text-lg">

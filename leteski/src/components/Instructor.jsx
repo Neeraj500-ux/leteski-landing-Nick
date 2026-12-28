@@ -58,13 +58,13 @@ export default function Instructor() {
           <div className="mt-7 flex justify-center">
             <motion.button
               type="button"
-              onClick={() => go('Becoming an Instructor')}
+              onClick={() => go('Becoming a Teacher')}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
               className="group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full border-2 border-black bg-black py-2 pl-5 pr-2 text-base font-bold text-white shadow-xl shadow-black/30 transition-colors duration-300 hover:text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:gap-6 sm:pl-8 sm:text-lg"
             >
               <span aria-hidden="true" className="absolute inset-0 translate-y-full bg-white transition-transform duration-300 group-hover:translate-y-0 motion-reduce:transition-none" />
-              <span className="relative">Become an Instructor</span>
+              <span className="relative">Become a Teacher</span>
               <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:-rotate-45 group-hover:bg-black group-hover:text-white">
                 <ArrowRight size={22} />
               </span>

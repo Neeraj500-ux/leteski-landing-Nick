@@ -4,13 +4,13 @@ import { GraduationCap, Users, Repeat2, ArrowRight } from 'lucide-react'
 import { Section, go } from './ui'
 
 const points = [
-  ['Learn', 'Explore new skills with people and instructors who share practical knowledge.', GraduationCap],
+  ['Learn', 'Explore new skills with people and teachers who share practical knowledge.', GraduationCap],
   ['Teach', 'Turn your experience into learning opportunities and help others grow.', Users],
   ['Exchange', 'Share what you know and learn something new in return.', Repeat2],
 ]
 
 const intro =
-  'Leteski helps learners and instructors connect in a flexible, interactive space. Whether you want to build a career skill, teach what you know or exchange expertise, Leteski makes it easier to start.'
+  'Leteski helps learners and teachers connect in a flexible, interactive space. Whether you want to build a career skill, teach what you know or exchange expertise, Leteski makes it easier to start.'
 
 const spring = { type: 'spring', stiffness: 70, damping: 16 }
 

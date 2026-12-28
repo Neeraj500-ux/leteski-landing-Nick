@@ -287,7 +287,7 @@ export default function Hero() {
 
               <motion.p {...rise(still, 0.45)} className="mx-auto mt-4 max-w-[580px] text-[15px] font-semibold leading-relaxed text-black sm:text-[17px] lg:mx-0">
                 Discover a smarter way to <strong className="font-extrabold text-violet-700">learn, teach and grow</strong>.
-                Connect with passionate learners and instructors, explore online courses, join{' '}
+                Connect with passionate learners and teachers, explore online courses, join{' '}
                 <strong className="font-extrabold text-black">interactive live sessions</strong> and turn
                 your knowledge into <strong className="font-extrabold text-black">meaningful opportunities</strong>.
               </motion.p>
@@ -318,10 +318,10 @@ export default function Hero() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => go('Becoming an Instructor')}
+                  onClick={() => go('Becoming a Teacher')}
                   className={`group flex w-full items-center justify-center gap-2.5 rounded-2xl border border-violet-200 bg-white/80 px-6 py-4 text-sm font-bold text-[#28164f] backdrop-blur transition hover:-translate-y-1 hover:border-violet-500 hover:bg-violet-50 active:scale-95 motion-reduce:transform-none sm:w-auto sm:py-3.5 ${focus}`}
                 >
-                  <GraduationCap size={21} /> Become an Instructor
+                  <GraduationCap size={21} /> Become a Teacher
                   <ArrowRight size={17} className="transition group-hover:translate-x-1" />
                 </button>
               </motion.div>

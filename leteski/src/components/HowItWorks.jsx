@@ -8,7 +8,7 @@ import { Section, go } from './ui'
 
 const steps = [
   ['Join Leteski', 'Create your profile and begin your learning journey.', UserPlus, '#7c3aed'],
-  ['Discover Your Interests', 'Explore skills, courses and instructors that match your goals.', Compass, '#0284c7'],
+  ['Discover Your Interests', 'Explore skills, courses and teachers that match your goals.', Compass, '#0284c7'],
   ['Learn, Teach or Exchange', 'Choose how you want to participate and connect with others through learning sessions.', Repeat2, '#e11d48'],
   ['Keep Growing', 'Develop your abilities, share your knowledge and discover new opportunities.', Rocket, '#d97706'],
 ]

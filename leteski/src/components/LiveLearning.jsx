@@ -6,9 +6,9 @@ import { Section, go } from './ui'
 const DELAY = 4500
 
 const list = [
-  { icon: Video, title: 'Live Online Classes', text: 'Watch your instructor teach in real time.', color: '#e11d48' },
+  { icon: Video, title: 'Live Online Classes', text: 'Watch your teacher teach in real time.', color: '#e11d48' },
   { icon: Users, title: 'Interactive Learning Sessions', text: 'Join discussions and learn with others.', color: '#7c3aed' },
-  { icon: MessageCircle, title: 'Direct Instructor Communication', text: 'Ask a question and get it cleared up.', color: '#0369a1' },
+  { icon: MessageCircle, title: 'Direct Teacher Communication', text: 'Ask a question and get it cleared up.', color: '#0369a1' },
   { icon: Globe, title: 'Learn From Anywhere', text: 'Join from home, work or on the move.', color: '#047857' },
   { icon: Wrench, title: 'Practical Skill Development', text: 'Practise what you learn, step by step.', color: '#c2410c' },
 ]
@@ -158,7 +158,7 @@ export default function LiveLearning() {
           <motion.div aria-hidden="true" className="absolute -left-32 -top-32 -z-10 h-96 w-96 rounded-full bg-violet-300/40 blur-3xl" animate={live ? { x: [0, 120, 0], y: [0, 80, 0] } : undefined} transition={loop(14)} />
           <motion.div aria-hidden="true" className="absolute -bottom-32 -right-32 -z-10 h-96 w-96 rounded-full bg-rose-300/30 blur-3xl" animate={live ? { x: [0, -110, 0], y: [0, -90, 0] } : undefined} transition={loop(17)} />
           <p className="mx-auto mb-6 max-w-3xl px-1 text-center text-sm sm:mb-8 leading-relaxed text-slate-700 sm:text-lg">
-            Experience interactive online learning that brings knowledge to life. Connect with instructors, ask questions, participate in discussions and develop a deeper understanding of the skills you want to master.
+            Experience interactive online learning that brings knowledge to life. Connect with teachers, ask questions, participate in discussions and develop a deeper understanding of the skills you want to master.
           </p>
 
           <div onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)} onPointerLeave={() => setHover(false)} className="grid grid-cols-1 gap-3 rounded-3xl bg-white p-2 sm:gap-4 sm:rounded-[2rem] shadow-2xl shadow-indigo-900/15 ring-1 ring-slate-200 sm:p-5 lg:grid-cols-[2fr_3fr]">

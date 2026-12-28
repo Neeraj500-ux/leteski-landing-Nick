@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { Section } from './ui'
 import { cats } from './SkillCategories'
 
-const interests = ['Learning New Skills', 'Becoming an Instructor', 'Exchanging Skills', 'General Enquiry']
+const interests = ['Learning New Skills', 'Becoming a Teacher', 'Exchanging Skills', 'General Enquiry']
 const blank = { name: '', email: '', mobile: '', interest: '', category: '' }
 
 // text-base on phones stops iOS from zooming into the field

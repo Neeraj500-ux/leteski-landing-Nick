@@ -20,7 +20,7 @@ const items = [
   {
     Icon: BookOpen,
     title: 'Learn New Skills',
-    text: 'Explore subjects that match your interests, connect with instructors and develop practical skills through online courses and interactive sessions.',
+    text: 'Explore subjects that match your interests, connect with teachers and develop practical skills through online courses and interactive sessions.',
     cta: 'Explore Skills',
     action: () => jump('skills'),
     accent: '#7c3aed',
@@ -32,7 +32,7 @@ const items = [
     title: 'Teach & Earn',
     text: 'Turn your experience and expertise into earning opportunities. Share your knowledge, conduct online sessions and connect with people who want to learn from you.',
     cta: 'Start Teaching',
-    action: () => go('Becoming an Instructor'),
+    action: () => go('Becoming a Teacher'),
     accent: '#d97706',
     dark: '#92400e',
     tint: '#fff7e8',

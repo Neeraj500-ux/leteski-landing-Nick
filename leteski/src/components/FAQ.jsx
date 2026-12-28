@@ -7,10 +7,10 @@ const qa = [
   ['What is Leteski?', 'Leteski is a digital platform that connects people interested in learning, teaching and exchanging skills.'],
   ['Who can join Leteski?', 'Students, professionals, educators, trainers, creators and individuals interested in developing or sharing skills can explore Leteski.'],
   ['Can I teach my own skills?', 'Yes. Individuals with relevant knowledge or expertise can explore teaching opportunities through the platform.'],
-  ['Can I earn money by teaching?', 'Leteski offers opportunities to teach through paid learning sessions. Earnings depend on applicable platform terms and participation.'],
+  ['Can I earn money by teaching on Leteski?', 'Leteski offers opportunities to teach through paid learning sessions. Earnings depend on applicable platform terms and participation.'],
   ['How does skill exchange work?', 'Skill exchange allows people to share their knowledge in return for learning another skill from someone else.'],
-  ['Are online live classes available?', 'Yes. Leteski supports interactive online learning sessions.'],
-  ['What types of skills can I learn?', 'You can explore technology, programming, AI, creative skills, fitness, wellness and personal and professional development.'],
+  ['Are online live classes available on Leteski?', 'Yes. Leteski supports interactive online learning sessions.'],
+  ['What types of skills can I learn on Leteski?', 'You can explore technology, programming, AI, creative skills, fitness, wellness and personal and professional development.'],
   ['Where can I download the Leteski app?', 'The Leteski Android application is available on Google Play.'],
 ]
 

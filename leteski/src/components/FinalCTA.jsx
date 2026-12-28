@@ -45,7 +45,7 @@ export default function FinalCTA() {
 
           <motion.div {...rise(0.3)} className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
             <Cta dark onClick={() => go()}>Join Leteski Today</Cta>
-            <Cta onClick={() => go('Becoming an Instructor')}>Become an Instructor</Cta>
+            <Cta onClick={() => go('Becoming a Teacher')}>Become a Teacher</Cta>
           </motion.div>
 
           <motion.p
