@@ -108,6 +108,25 @@ const styles = `
     transform: translate(-14px, -12px) rotate(-8deg);
   }
 
+  /* Phone: compact card, solid icon aur side me accent colour */
+  @media (max-width: 639px) {
+    .why-bento .wb-card {
+      border-radius: 20px;
+      padding: 1px 1px 1px 5px;
+      background: var(--accent);
+      box-shadow: 0 12px 24px -18px var(--accent);
+    }
+    .why-bento .wb-surface {
+      border-radius: 16px 19px 19px 16px;
+      background: linear-gradient(115deg, #ffffff 35%, var(--tint));
+    }
+    .why-bento .wb-icon {
+      color: #ffffff;
+      background: var(--accent);
+    }
+    .why-bento .wb-mark { display: none; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .why-bento * { transition: none !important; }
     .why-bento .wb-card:hover .wb-icon,
@@ -168,17 +187,17 @@ export default function WhyChoose() {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <div className="wb-surface flex min-h-[210px] flex-col justify-between gap-8 p-6 lg:min-h-[260px] lg:p-9">
-              <span className="wb-icon grid h-14 w-14 place-items-center rounded-2xl lg:h-16 lg:w-16">
-                <Icon d={icon} className="h-7 w-7 lg:h-8 lg:w-8" />
+            <div className="wb-surface flex items-center gap-4 p-4 sm:min-h-[210px] sm:flex-col sm:items-start sm:justify-between sm:gap-8 sm:p-6 lg:min-h-[260px] lg:p-9">
+              <span className="wb-icon grid h-12 w-12 shrink-0 place-items-center rounded-2xl sm:h-14 sm:w-14 lg:h-16 lg:w-16">
+                <Icon d={icon} className="h-6 w-6 sm:h-7 sm:w-7 lg:h-8 lg:w-8" />
               </span>
 
-              <div className="relative z-10">
-                <h3 className="m-0 font-display text-[22px] font-extrabold leading-tight tracking-[-0.035em] text-slate-900 lg:text-[30px]">
+              <div className="relative z-10 min-w-0">
+                <h3 className="m-0 font-display text-[17px] font-extrabold leading-tight tracking-[-0.025em] text-slate-900 sm:text-[22px] lg:text-[30px]">
                   {title}
                 </h3>
 
-                <p className="mb-0 mt-3 max-w-[440px] text-[14px] leading-relaxed text-slate-600 lg:text-[16px]">
+                <p className="mb-0 mt-1.5 max-w-[440px] text-[13.5px] leading-snug text-slate-600 sm:mt-3 sm:text-[14px] sm:leading-relaxed lg:text-[16px]">
                   {text}
                 </p>
               </div>
