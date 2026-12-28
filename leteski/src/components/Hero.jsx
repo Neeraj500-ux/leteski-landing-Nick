@@ -84,9 +84,9 @@ function SkillCard({ icon, title, label, color }) {
     <div className="min-w-0 flex-1 rounded-2xl border border-slate-200/70 bg-white p-3 shadow-sm">
       <IconBox icon={icon} color={color} className="mb-2 h-9 w-9" />
       <p className="text-[11px] font-semibold text-slate-500">{label}</p>
-      <h3 className="mt-1 min-h-[2.75em] break-words text-xs font-extrabold leading-snug text-slate-900">
+      <h2 className="mt-1 min-h-[2.75em] break-words text-xs font-extrabold leading-snug text-slate-900">
         {title}
-      </h3>
+      </h2>
     </div>
   )
 }
@@ -163,11 +163,11 @@ function SkillDashboard({ still }) {
           <div className="space-y-3 p-3 pb-5">
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#110d24] via-[#28164f] to-[#5926b5] p-4 text-white">
               <Shine />
-              <h3 className="text-lg font-extrabold leading-tight">
+              <h2 className="text-lg font-extrabold leading-tight">
                 Knowledge grows
                 <br />
                 when we share it.
-              </h3>
+              </h2>
               <p className="mt-1.5 text-[11px] text-white/75">Discover. Connect. Learn together.</p>
             </div>
 
@@ -360,7 +360,7 @@ export default function Hero() {
               >
                 <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-center scale-x-50 bg-gradient-to-r from-violet-600 via-pink-500 to-orange-400 transition-transform duration-500 group-hover:scale-x-100" />
                 <IconBox icon={icon} color={glow[i]} className="mb-3 h-12 w-12 !rounded-2xl ring-4 ring-white transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 sm:mb-4 sm:h-14 sm:w-14 [&>svg]:h-6 [&>svg]:w-6 sm:[&>svg]:h-7 sm:[&>svg]:w-7" />
-                <h3 className="font-display text-[15px] font-extrabold leading-tight tracking-tight text-[#171322] transition-colors group-hover:text-violet-700 sm:text-xl">{title}</h3>
+                <h2 className="font-display text-[15px] font-extrabold leading-tight tracking-tight text-[#171322] transition-colors group-hover:text-violet-700 sm:text-xl">{title}</h2>
                 <p className="mt-1.5 text-[13px] font-semibold leading-relaxed text-[#4b4560] sm:text-[15px]">{text}</p>
               </motion.div>
             ))}

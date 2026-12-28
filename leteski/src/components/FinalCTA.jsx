@@ -48,13 +48,12 @@ export default function FinalCTA() {
             <Cta onClick={() => go('Becoming an Instructor')}>Become an Instructor</Cta>
           </motion.div>
 
-          <p className="mt-10 flex flex-wrap justify-center gap-x-3 gap-y-1 font-display text-lg font-bold text-slate-900 sm:text-2xl">
-            {['Learn.', 'Teach.', 'Exchange.', 'Grow.'].map((word, i) => (
-              <motion.span key={word} className="inline-block" initial={{ opacity: 0, y: 24, scale: 0.6 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.4 + i * 0.2, type: 'spring', stiffness: 200, damping: 11 }}>
-                {word}
-              </motion.span>
-            ))}
-          </p>
+          <motion.p
+            {...rise(0.45)}
+            className="mx-auto mt-10 max-w-3xl font-display text-lg font-bold text-slate-900 sm:text-2xl"
+          >
+            Don't Pay to Learn. Share What You Know, Learn What You Don't.
+          </motion.p>
         </div>
       </MotionConfig>
     </Section>

@@ -5,6 +5,7 @@ import {
   useInView,
   useReducedMotion,
 } from 'framer-motion'
+import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react'
 
 const quick = [
   ['Home', '#top'],
@@ -35,6 +36,13 @@ const contact = [
     'www.gizmoverse.org',
     'https://www.gizmoverse.org',
   ],
+]
+
+const socials = [
+  ['Instagram', Instagram, 'https://www.instagram.com/'],
+  ['Facebook', Facebook, 'https://www.facebook.com/'],
+  ['LinkedIn', Linkedin, 'https://www.linkedin.com/'],
+  ['YouTube', Youtube, 'https://www.youtube.com/'],
 ]
 
 const ease = [0.22, 1, 0.36, 1]
@@ -428,7 +436,7 @@ export default function Footer() {
               lg:border-b-0 lg:pb-0
             "
           >
-            <h3
+            <h2
               className="
                 m-0 font-display
                 font-bold leading-tight
@@ -471,7 +479,7 @@ export default function Footer() {
               >
                 — A Brand by Gizmoverse Private Limited
               </span>
-            </h3>
+            </h2>
 
             <span
               aria-hidden="true"
@@ -496,6 +504,21 @@ export default function Footer() {
               teaching, skill exchange and meaningful
               connections.
             </p>
+
+            <div className="mt-5 flex items-center gap-2" aria-label="Social media">
+              {socials.map(([label, Icon, url]) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] text-slate-300 transition duration-300 hover:-translate-y-1 hover:border-violet-400/60 hover:bg-violet-500/20 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                >
+                  <Icon aria-hidden="true" size={18} />
+                </a>
+              ))}
+            </div>
           </motion.div>
 
           {/* Quick links */}

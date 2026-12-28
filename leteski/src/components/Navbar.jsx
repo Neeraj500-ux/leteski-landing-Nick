@@ -89,7 +89,7 @@ export default function Navbar() {
               />
             </div>
             <span className={`nx-flow bg-clip-text font-display text-[22px] font-extrabold leading-tight tracking-[-0.05em] text-transparent sm:text-[30px] ${gradient}`}>
-              Leteski.
+              Leteski
             </span>
           </a>
 

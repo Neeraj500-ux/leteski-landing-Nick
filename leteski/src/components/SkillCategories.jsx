@@ -247,9 +247,10 @@ function SkillCard({
         type="button"
         onClick={() => go('Learning New Skills', title)}
         onPointerEnter={(e) => {
-          if (e.pointerType === 'mouse') {
-            onHover()
-          }
+          if (e.pointerType === 'mouse') onHover()
+        }}
+        onPointerMove={(e) => {
+          if (e.pointerType === 'mouse') onHover()
         }}
         onPointerLeave={onLeave}
         onFocus={onFocus}
@@ -682,7 +683,10 @@ export default function SkillCategories() {
               index={index}
               selected={selectedIndex === index}
               reduced={reduced}
-              onHover={() => setHovered(index)}
+              onHover={() => {
+                setHovered(index)
+                setActive(index)
+              }}
               onLeave={() => setHovered(null)}
               onFocus={() => setFocused(index)}
               onBlur={() => setFocused(null)}
