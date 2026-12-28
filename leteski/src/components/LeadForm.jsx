@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { MotionConfig, motion } from 'framer-motion'
-import { ArrowRight, Check, LayoutGrid, Mail, Phone, Sparkles, User } from 'lucide-react'
-import { getSelection, Section } from './ui'
+import { ArrowRight, Check, LayoutGrid, Mail, Phone, Sparkles, User, X } from 'lucide-react'
+import { Section } from './ui'
 import { cats } from './SkillCategories'
 import { links } from '../links'
 
@@ -106,17 +106,51 @@ function ThankYou({ name, onClose }) {
   )
 }
 
-export default function LeadForm() {
-  const [v, set] = useState(blank)
-  const [status, setStatus] = useState('idle') // idle | sending | success | error
-  const [name, setName] = useState('')
+function EnquiryDialog({ children, onClose }) {
+  const ref = useRef(null)
 
   useEffect(() => {
-    const h = () => set((o) => ({ ...o, ...getSelection() }))
-    h()
-    addEventListener('lead', h)
-    return () => removeEventListener('lead', h)
+    const dialog = ref.current
+    const before = document.body.style.overflow
+    dialog.showModal()
+    document.body.style.overflow = 'hidden'
+    return () => {
+      dialog.close()
+      document.body.style.overflow = before
+    }
   }, [])
+
+  return createPortal(
+    <dialog
+      ref={ref}
+      aria-labelledby="enquiry-title"
+      onClose={onClose}
+      onClick={e => {
+        if (e.target === e.currentTarget) e.currentTarget.close()
+      }}
+      className="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-3xl overflow-y-auto overscroll-contain rounded-3xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/60"
+    >
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-white px-5 py-3 sm:px-8 sm:py-4">
+        <h2 id="enquiry-title" className="text-xl font-extrabold sm:text-2xl">Enquire about Leteski</h2>
+        <button
+          type="button"
+          aria-label="Close enquiry form"
+          onClick={() => ref.current.close()}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-slate-100 hover:bg-violet-100 focus-visible:outline-violet-700"
+        >
+          <X size={20} />
+        </button>
+      </div>
+      {children}
+    </dialog>,
+    document.body
+  )
+}
+
+export default function LeadForm({ interest = '', category = '', onClose }) {
+  const [v, set] = useState(() => ({ ...blank, interest, category }))
+  const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [name, setName] = useState('')
 
   const bind = (k) => ({
     name: k,
@@ -153,8 +187,7 @@ export default function LeadForm() {
 
   const filled = Object.values(v).filter(Boolean).length
 
-  return (
-    <Section id="join" title="Ready to Unlock Your Potential?" intro="Take the first step towards learning, teaching or exchanging skills with Leteski.">
+  const form = (
       <MotionConfig reducedMotion="user">
         <div className="relative isolate mx-auto w-full max-w-4xl overflow-hidden rounded-3xl border border-white bg-gradient-to-br from-violet-50 via-white to-amber-50 p-3 shadow-[0_50px_100px_-50px_#7c3aed66] ring-1 ring-violet-100 sm:rounded-[2rem] sm:p-8">
           <motion.div aria-hidden="true" className="absolute -left-28 -top-28 -z-10 h-80 w-80 rounded-full bg-violet-300/40 blur-3xl" animate={{ x: [0, 90, 0], y: [0, 60, 0] }} transition={{ duration: 14, repeat: Infinity }} />
@@ -211,7 +244,17 @@ export default function LeadForm() {
           </form>
         </div>
       </MotionConfig>
+  )
 
+  if (onClose) {
+    return status === 'success'
+      ? <ThankYou name={name} onClose={onClose} />
+      : <EnquiryDialog onClose={onClose}>{form}</EnquiryDialog>
+  }
+
+  return (
+    <Section id="join" title="Ready to Unlock Your Potential?" intro="Take the first step towards learning, teaching or exchanging skills with Leteski.">
+      {form}
       {status === 'success' && <ThankYou name={name} onClose={() => setStatus('idle')} />}
     </Section>
   )

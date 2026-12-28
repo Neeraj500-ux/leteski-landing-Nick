@@ -2,7 +2,7 @@ import { useReducedMotion } from '../useReducedMotion'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useInView, useSpring } from 'framer-motion'
 import { Video, MessageCircle, Users, Globe, Wrench, ArrowRight, Play, Pause, Check, Mic, Hand } from 'lucide-react'
-import { Section, go } from './ui'
+import { EnquiryButton, Section } from './ui'
 
 const DELAY = 4500
 
@@ -236,9 +236,8 @@ export default function LiveLearning() {
           <div className="mt-8 flex justify-center px-1 sm:mt-12">
             <motion.div className="relative w-full sm:w-auto" style={{ x: bx, y: by }} onPointerMove={pull} onPointerLeave={release} whileTap={reduced ? undefined : { scale: 0.96 }}>
               <motion.span aria-hidden="true" className="absolute inset-2 rounded-full bg-black/50 blur-xl" animate={live ? { opacity: [0.25, 0.55, 0.25], scale: [1, 1.08, 1] } : undefined} transition={loop(2.4)} />
-              <button
-                type="button"
-                onClick={() => go('Learning New Skills')}
+              <EnquiryButton
+                interest="Learning New Skills"
                 className="group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full border-2 border-black bg-black py-2 pl-5 sm:gap-6 sm:pl-8 pr-2 text-base font-bold text-white transition-colors duration-300 hover:text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:text-lg"
               >
                 <span aria-hidden="true" className="absolute inset-0 translate-y-full bg-white transition-transform duration-300 ease-out group-hover:translate-y-0 motion-reduce:transition-none" />
@@ -247,7 +246,7 @@ export default function LiveLearning() {
                 <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:-rotate-45 group-hover:bg-black group-hover:text-white">
                   <ArrowRight size={22} />
                 </span>
-              </button>
+              </EnquiryButton>
             </motion.div>
           </div>
         </div>

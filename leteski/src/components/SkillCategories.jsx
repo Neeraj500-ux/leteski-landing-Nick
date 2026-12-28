@@ -19,7 +19,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 
-import { Section, go } from './ui'
+import { EnquiryButton, Section } from './ui'
 import { links } from '../links'
 
 export const cats = [
@@ -244,9 +244,9 @@ function SkillCard({
       }}
       className="min-w-0"
     >
-      <motion.button
-        type="button"
-        onClick={() => go('Learning New Skills', title)}
+      <EnquiryButton
+        interest="Learning New Skills"
+        category={title}
         onPointerEnter={(e) => {
           if (e.pointerType === 'mouse') onHover()
         }}
@@ -476,7 +476,7 @@ function SkillCard({
             {text}
           </span>
         </motion.span>
-      </motion.button>
+      </EnquiryButton>
     </motion.div>
   )
 }

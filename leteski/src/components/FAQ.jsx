@@ -24,7 +24,7 @@ function Question({ text }) {
   return (
     <>
       {before}
-      <span className="whitespace-nowrap font-extrabold text-violet-700">on Leteski</span>
+      <span className="whitespace-nowrap font-extrabold text-black">on Leteski</span>
       {after}
     </>
   )

@@ -2,7 +2,7 @@ import { useReducedMotion } from '../useReducedMotion'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion, useInView } from 'framer-motion'
 import { ArrowRight, Camera, Code2, MessageCircle, Palette, RefreshCw } from 'lucide-react'
-import { Section, go } from './ui'
+import { EnquiryButton, Section } from './ui'
 
 const swaps = [
   [['Graphic Design', Palette, '#7c3aed'], ['Photography', Camera, '#e11d48']],
@@ -104,9 +104,8 @@ export default function SkillExchange() {
           </div>
 
           <div className="mt-8 flex justify-center">
-            <motion.button
-              type="button"
-              onClick={() => go('Exchanging Skills')}
+            <EnquiryButton
+              interest="Exchanging Skills"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
               className="group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full border-2 border-black bg-black py-2 pl-5 pr-2 text-base font-bold text-white shadow-xl shadow-black/30 transition-colors duration-300 hover:text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:gap-6 sm:pl-8 sm:text-lg"
@@ -116,7 +115,7 @@ export default function SkillExchange() {
               <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:-rotate-45 group-hover:bg-black group-hover:text-white">
                 <ArrowRight size={22} />
               </span>
-            </motion.button>
+            </EnquiryButton>
           </div>
         </div>
       </MotionConfig>
