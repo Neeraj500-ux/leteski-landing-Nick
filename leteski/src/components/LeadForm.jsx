@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { MotionConfig, motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Check, LayoutGrid, Mail, Phone, Sparkles, User } from 'lucide-react'
 import { Section } from './ui'
 import { cats } from './SkillCategories'
 
-const interests = ['Learning New Skills', 'Becoming a Teacher', 'Exchanging Skills', 'General Enquiry']
+const interests = ['Learning New Skills', 'Become an Instructor', 'Exchanging Skills', 'General Enquiry']
 const blank = { name: '', email: '', mobile: '', interest: '', category: '' }
 
 // text-base on phones stops iOS from zooming into the field
@@ -16,6 +16,23 @@ const rise = (i) => ({
   viewport: { once: true },
   transition: { delay: i * 0.08, type: 'spring', stiffness: 120, damping: 16 },
 })
+
+function Field({ i, icon: Icon, title, done, wide, children }) {
+  return (
+    <motion.label {...rise(i)} className={`block min-w-0 text-sm font-bold text-slate-700 ${wide ? 'sm:col-span-2' : ''}`}>
+      <span className="flex items-center gap-2">
+        <Icon aria-hidden="true" size={16} className="text-violet-600" />
+        {title}
+        {done && (
+          <motion.span aria-hidden="true" initial={{ scale: 0 }} animate={{ scale: 1 }} className="ml-auto grid h-5 w-5 place-items-center rounded-full bg-emerald-500 text-white">
+            <Check size={12} strokeWidth={3} />
+          </motion.span>
+        )}
+      </span>
+      {children}
+    </motion.label>
+  )
+}
 
 export default function LeadForm() {
   const [v, set] = useState(blank)
@@ -46,7 +63,6 @@ export default function LeadForm() {
   }
 
   const filled = Object.values(v).filter(Boolean).length
-  const label = 'block min-w-0 text-sm font-bold text-slate-700'
 
   return (
     <Section id="join" title="Ready to Unlock Your Potential?" intro="Take the first step towards learning, teaching or exchanging skills with Leteski.">
@@ -61,21 +77,27 @@ export default function LeadForm() {
               <motion.div className="h-full origin-left bg-gradient-to-r from-violet-600 via-rose-500 to-amber-500" initial={false} animate={{ scaleX: filled / 5 }} transition={{ type: 'spring', stiffness: 120, damping: 18 }} />
             </div>
 
-            <motion.label {...rise(0)} className={label}>Full Name<input {...bind('name')} autoComplete="name" placeholder="Your name" /></motion.label>
-            <motion.label {...rise(1)} className={label}>Email Address<input type="email" {...bind('email')} autoComplete="email" placeholder="you@example.com" /></motion.label>
-            <motion.label {...rise(2)} className={label}>Mobile Number<input type="tel" pattern="[+0-9 ]{10,15}" title="10 to 15 digits" autoComplete="tel" {...bind('mobile')} placeholder="10-digit number" /></motion.label>
-            <motion.label {...rise(3)} className={label}>I Am Interested In
+            <Field i={0} icon={User} title="Full Name" done={v.name}>
+              <input {...bind('name')} autoComplete="name" placeholder="Your name" />
+            </Field>
+            <Field i={1} icon={Mail} title="Email Address" done={v.email.includes('@')}>
+              <input type="email" {...bind('email')} autoComplete="email" placeholder="you@example.com" />
+            </Field>
+            <Field i={2} icon={Phone} title="Mobile Number" done={v.mobile.length >= 10}>
+              <input type="tel" pattern="[+0-9 ]{10,15}" title="10 to 15 digits" autoComplete="tel" {...bind('mobile')} placeholder="10-digit number" />
+            </Field>
+            <Field i={3} icon={Sparkles} title="I Am Interested In" done={v.interest}>
               <select {...bind('interest')}>
                 <option value="">Select one</option>
                 {interests.map((x) => <option key={x}>{x}</option>)}
               </select>
-            </motion.label>
-            <motion.label {...rise(4)} className={`${label} sm:col-span-2`}>Preferred Skill Category
+            </Field>
+            <Field i={4} icon={LayoutGrid} title="Preferred Skill Category" done={v.category} wide>
               <select {...bind('category')}>
                 <option value="">Select one</option>
                 {cats.map((c) => <option key={c[1]}>{c[1]}</option>)}
               </select>
-            </motion.label>
+            </Field>
 
             <motion.label {...rise(5)} className="flex gap-3 text-sm leading-relaxed text-slate-600 sm:col-span-2">
               <input type="checkbox" required className="mt-0.5 h-5 w-5 shrink-0 accent-violet-600" />
