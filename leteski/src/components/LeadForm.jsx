@@ -7,7 +7,7 @@ import { links } from '../links'
 
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzhVD-ckb5kosgzcxhyN5Kdif_LTSfFdW_YLeBgK1y6L_C6mrS1q8YYEBQakldrxPM3/exec'
 
-const interests = ['Learning New Skills', 'Become an Instructor', 'Exchanging Skills', 'General Enquiry']
+const interests = ['Learning New Skills', 'Become a Teacher', 'Exchanging Skills', 'General Enquiry']
 const blank = { name: '', email: '', mobile: '', interest: '', category: '' }
 
 // text-base on phones stops iOS from zooming into the field
