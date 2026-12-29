@@ -171,7 +171,13 @@ export default function LeadForm({ interest = '', category = '', onClose }) {
     try {
       const res = await fetch(SCRIPT_URL, {
         method: 'POST',
-        body: new URLSearchParams({ ...v, consent: 'yes' }),
+        // phone and message match the sheet's column names
+        body: new URLSearchParams({
+          ...v,
+          phone: v.mobile,
+          message: `Interest: ${v.interest} | Category: ${v.category}`,
+          consent: 'yes',
+        }),
       })
       const data = await res.json()
       if (data.result !== 'success') throw new Error(data.message)

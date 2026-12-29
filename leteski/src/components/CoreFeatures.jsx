@@ -23,7 +23,7 @@ const items = [
     title: 'Learn New Skills',
     text: 'Explore subjects that match your interests, connect with teachers and develop practical skills through online courses and interactive sessions.',
     cta: 'Explore Skills',
-    href: '#skills',
+    href: links.home,
     accent: '#7c3aed',
     dark: '#5b21b6',
     tint: '#f5f0ff',
