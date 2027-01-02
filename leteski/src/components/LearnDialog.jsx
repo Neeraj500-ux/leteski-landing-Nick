@@ -1,16 +1,19 @@
 import { ArrowRight, BookOpen, Mail, Phone, Sparkles, User, X } from 'lucide-react'
 import { links } from '../links'
 
-function Field({ label, icon: Icon, ...props }) {
+function Field({ label, icon: Icon, prefix, ...props }) {
   return (
     <label className="block min-w-0 text-sm font-bold text-[#21113f]">
       {label}
       <span className="relative mt-1.5 block">
-        <Icon aria-hidden="true" size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-violet-600" />
+        <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center gap-2">
+          <Icon aria-hidden="true" size={18} className="text-violet-600" />
+          {prefix && <span className="border-r border-violet-200 pr-2 text-base font-semibold">{prefix}</span>}
+        </span>
         <input
           {...props}
           required
-          className="h-12 w-full min-w-0 rounded-xl border border-violet-200 bg-white pl-10 pr-3 text-base font-medium text-slate-900 transition placeholder:text-slate-400 hover:border-violet-400 focus:border-violet-600 focus:outline-none focus:ring-4 focus:ring-violet-100"
+          className={`h-12 w-full min-w-0 rounded-xl border border-violet-200 bg-white ${prefix ? 'pl-[5.25rem]' : 'pl-10'} pr-3 text-base font-medium text-slate-900 transition placeholder:text-slate-400 hover:border-violet-400 focus:border-violet-600 focus:outline-none focus:ring-4 focus:ring-violet-100`}
         />
       </span>
     </label>
@@ -40,7 +43,12 @@ export default function LearnDialog() {
         <form method="post" className="mt-3 min-[360px]:mt-5 sm:mt-7">
           <fieldset className="grid min-w-0 gap-3 min-[360px]:gap-4 sm:grid-cols-2 sm:gap-5">
             <Field label="Name" icon={User} name="name" autoComplete="name" maxLength={100} pattern=".*\S.*" placeholder="Your full name" />
-            <Field label="Mobile Number" icon={Phone} name="mobile" type="tel" autoComplete="tel" maxLength={30} pattern="[+]?[0-9](?:[ \-]?[0-9]){9,14}" title="Enter 10 to 15 digits, including your country code if needed" placeholder="10-digit number" />
+            <Field
+              label="Mobile Number" icon={Phone} prefix="+91" name="mobile"
+              type="tel" inputMode="numeric" autoComplete="tel-national"
+              maxLength={10} pattern="[0-9]{10}" title="Enter exactly 10 digits"
+              placeholder="10-digit number"
+            />
             <Field label="Skill You Have" icon={Sparkles} name="skill" maxLength={150} pattern=".*\S.*" placeholder="e.g. Graphic design" />
             <Field label="Email ID" icon={Mail} name="email" type="email" autoComplete="email" maxLength={254} pattern=".+@.+\..+" placeholder="you@example.com" />
           </fieldset>
