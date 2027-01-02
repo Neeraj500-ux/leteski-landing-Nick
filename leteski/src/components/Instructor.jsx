@@ -1,8 +1,7 @@
 import { useReducedMotion } from '../useReducedMotion'
 import { motion, MotionConfig } from 'framer-motion'
 import { ArrowRight, Share2, Video, Users, Lightbulb, Wallet, BadgeCheck } from 'lucide-react'
-import { Section } from './ui'
-import { links } from '../links'
+import { EnquiryButton, Section } from './ui'
 
 const points = [
   ['Share Your Expertise', Share2, '#7c3aed'],
@@ -58,8 +57,7 @@ export default function Instructor() {
           <p className="mx-auto mt-10 max-w-2xl text-center font-display text-xl font-bold text-slate-900 sm:text-3xl">Your knowledge could be the beginning of someone else's success story.</p>
 
           <div className="mt-7 flex justify-center">
-            <motion.a
-              href={links.teach}
+            <EnquiryButton
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
               className="group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full border-2 border-black bg-black py-2 pl-5 pr-2 text-base font-bold text-white shadow-xl shadow-black/30 transition-colors duration-300 hover:text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:gap-6 sm:pl-8 sm:text-lg"
@@ -69,7 +67,7 @@ export default function Instructor() {
               <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:-rotate-45 group-hover:bg-black group-hover:text-white">
                 <ArrowRight size={22} />
               </span>
-            </motion.a>
+            </EnquiryButton>
           </div>
         </div>
       </MotionConfig>

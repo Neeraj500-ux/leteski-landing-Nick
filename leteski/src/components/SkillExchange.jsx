@@ -105,7 +105,6 @@ export default function SkillExchange() {
 
           <div className="mt-8 flex justify-center">
             <EnquiryButton
-              interest="Exchanging Skills"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
               className="group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full border-2 border-black bg-black py-2 pl-5 pr-2 text-base font-bold text-white shadow-xl shadow-black/30 transition-colors duration-300 hover:text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:gap-6 sm:pl-8 sm:text-lg"

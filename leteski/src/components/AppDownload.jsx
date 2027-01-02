@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, GraduationCap, Repeat2, Smartphone, Video } from 'lucide-react'
-import { Section } from './ui'
-
-export const PLAY_URL = 'https://play.google.com/store/search?q=Leteski&c=apps' // replace with the app listing URL
+import { EnquiryButton, Section } from './ui'
 
 const features = [
   ['Live Classes', 'Learn in real time', '#be123c', Video],
@@ -121,17 +119,17 @@ export default function AppDownload() {
             ))}
           </h2>
 
-          <p style={delay(0.2)} className="ad-rise mx-auto max-w-xl text-sm leading-relaxed text-slate-600 sm:text-lg md:mx-0">Discover skills, connect with teachers and explore learning opportunities directly from your smartphone. Download Leteski and take the first step towards a more skilled, connected and empowered future.</p>
+          <p style={delay(0.2)} className="ad-rise mx-auto max-w-xl text-sm leading-relaxed text-slate-600 sm:text-lg md:mx-0">Discover skills, connect with teachers and explore learning opportunities directly from your smartphone.</p>
 
           <div style={delay(0.3)} className="ad-rise mt-6">
-            <a href={PLAY_URL} target="_blank" rel="noreferrer" className="group relative flex min-h-[60px] w-full items-center justify-between gap-2 overflow-hidden rounded-full bg-black py-2 pl-4 pr-2 text-sm font-bold text-white shadow-xl shadow-black/30 transition hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black active:scale-95 sm:inline-flex sm:w-auto sm:gap-5 sm:pl-7 sm:text-lg">
+            <EnquiryButton className="group relative flex min-h-[60px] w-full items-center justify-between gap-2 overflow-hidden rounded-full bg-black py-2 pl-4 pr-2 text-sm font-bold text-white shadow-xl shadow-black/30 transition hover:scale-105 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black active:scale-95 sm:inline-flex sm:w-auto sm:gap-5 sm:pl-7 sm:text-lg">
               <span aria-hidden="true" className="ad-shine absolute inset-y-0 -left-[30%] w-16 -skew-x-12 bg-white/25" />
               <Smartphone aria-hidden="true" className="relative hidden shrink-0 min-[360px]:block" />
-              <span className="relative">Download on Google Play</span>
+              <span className="relative">Get Started on Mobile</span>
               <span aria-hidden="true" className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-black transition-transform duration-300 group-hover:-rotate-45">
                 <ArrowRight size={20} />
               </span>
-            </a>
+            </EnquiryButton>
           </div>
 
           <ul className="mt-5 flex flex-wrap justify-center gap-2 md:justify-start">

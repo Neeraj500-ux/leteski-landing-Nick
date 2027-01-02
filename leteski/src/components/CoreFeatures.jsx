@@ -14,8 +14,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 
-import { Section } from './ui'
-import { links } from '../links'
+import { EnquiryButton, Section } from './ui'
 
 const items = [
   {
@@ -23,7 +22,6 @@ const items = [
     title: 'Learn New Skills',
     text: 'Explore subjects that match your interests, connect with teachers and develop practical skills through online courses and interactive sessions.',
     cta: 'Explore Skills',
-    href: links.home,
     accent: '#7c3aed',
     dark: '#5b21b6',
     tint: '#f5f0ff',
@@ -33,7 +31,6 @@ const items = [
     title: 'Teach & Earn',
     text: 'Turn your experience and expertise into earning opportunities. Share your knowledge, conduct online sessions and connect with people who want to learn from you.',
     cta: 'Start Teaching',
-    href: links.teach,
     accent: '#d97706',
     dark: '#92400e',
     tint: '#fff7e8',
@@ -43,7 +40,6 @@ const items = [
     title: 'Exchange Your Skills',
     text: 'Teach something you know in exchange for learning something new. Discover the power of collaborative, knowledge-driven learning.',
     cta: 'Explore Skill Exchange',
-    href: links.categories,
     accent: '#0284c7',
     dark: '#075985',
     tint: '#eef8ff',
@@ -62,11 +58,10 @@ const ease = [0.22, 1, 0.36, 1]
 ============================== */
 
 function FeatureButton({ item, index, reduced }) {
-  const { cta, href, accent, dark } = item
+  const { cta, accent, dark } = item
 
   return (
-    <motion.a
-      href={href}
+    <EnquiryButton
       whileTap={reduced ? undefined : { scale: 0.97 }}
       className="
         group/btn relative isolate
@@ -190,7 +185,7 @@ function FeatureButton({ item, index, reduced }) {
           style={{ color: accent }}
         />
       </span>
-    </motion.a>
+    </EnquiryButton>
   )
 }
 

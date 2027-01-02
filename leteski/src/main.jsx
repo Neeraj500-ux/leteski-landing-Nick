@@ -6,11 +6,12 @@ import './components/WhyChoose.css'
 import './components/AppDownload.css'
 import './components/Footer.css'
 import { setupNavbar } from './navbar'
+import { setupLearnForm } from './learnForm'
 
 // In production all text, links and layout are already in the document.
 // Only start React when an interactive section is close enough to use.
 function activateSections() {
-  const modules = import.meta.glob(['./components/*.jsx', '!./components/{Hero,Navbar,heroUi,ui}.jsx'])
+  const modules = import.meta.glob(['./components/*.jsx', '!./components/{Hero,Navbar,LearnDialog,heroUi,ui}.jsx'])
   const sections = document.querySelectorAll('[data-section]')
   const activate = async section => {
     const load = modules[`./components/${section.dataset.section}.jsx`]
@@ -39,5 +40,6 @@ if (import.meta.env.DEV) {
   import('./dev')
 } else {
   setupNavbar()
+  setupLearnForm()
   activateSections()
 }

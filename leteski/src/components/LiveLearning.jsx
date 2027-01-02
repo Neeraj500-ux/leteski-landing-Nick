@@ -237,7 +237,6 @@ export default function LiveLearning() {
             <motion.div className="relative w-full sm:w-auto" style={{ x: bx, y: by }} onPointerMove={pull} onPointerLeave={release} whileTap={reduced ? undefined : { scale: 0.96 }}>
               <motion.span aria-hidden="true" className="absolute inset-2 rounded-full bg-black/50 blur-xl" animate={live ? { opacity: [0.25, 0.55, 0.25], scale: [1, 1.08, 1] } : undefined} transition={loop(2.4)} />
               <EnquiryButton
-                interest="Learning New Skills"
                 className="group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full border-2 border-black bg-black py-2 pl-5 sm:gap-6 sm:pl-8 pr-2 text-base font-bold text-white transition-colors duration-300 hover:text-black focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:text-lg"
               >
                 <span aria-hidden="true" className="absolute inset-0 translate-y-full bg-white transition-transform duration-300 ease-out group-hover:translate-y-0 motion-reduce:transition-none" />

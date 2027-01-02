@@ -20,9 +20,8 @@ import {
 } from 'lucide-react'
 
 import { EnquiryButton, Section } from './ui'
-import { links } from '../links'
 
-export const cats = [
+const cats = [
   [Bot, 'Artificial Intelligence', 'Explore AI concepts, tools and emerging technologies.'],
   [Globe, 'Web Development', 'Build modern websites and develop practical coding skills.'],
   [Code, 'Programming & App Development', 'Explore programming languages, mobile applications and software development.'],
@@ -245,8 +244,6 @@ function SkillCard({
       className="min-w-0"
     >
       <EnquiryButton
-        interest="Learning New Skills"
-        category={title}
         onPointerEnter={(e) => {
           if (e.pointerType === 'mouse') onHover()
         }}
@@ -488,8 +485,7 @@ function SkillCard({
 function ExploreButton({ reduced, inView }) {
   return (
     <div className="mt-7 flex justify-center sm:mt-10">
-      <motion.a
-        href={links.categories}
+      <EnquiryButton
         whileHover={
           reduced ? undefined : { y: -3 }
         }
@@ -591,7 +587,7 @@ function ExploreButton({ reduced, inView }) {
             />
           </motion.span>
         </span>
-      </motion.a>
+      </EnquiryButton>
     </div>
   )
 }

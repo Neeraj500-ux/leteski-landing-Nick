@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import LearnDialog from './components/LearnDialog'
 
 const components = import.meta.glob('./components/*.jsx', { eager: true })
 const sections = [
@@ -27,6 +28,7 @@ export default function App() {
         {sections.map(section)}
       </main>
       {section('Footer')}
+      <LearnDialog />
     </MotionConfig>
   )
 }

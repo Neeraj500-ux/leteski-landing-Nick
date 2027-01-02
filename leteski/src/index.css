@@ -14,6 +14,7 @@
 html{scroll-behavior:smooth} body{@apply font-sans text-ink bg-white antialiased; overflow-x:clip}
 h1,h2,h3{@apply font-display tracking-tight} section{scroll-margin-top:72px}
 :focus-visible{outline:3px solid #ffad1f;outline-offset:2px}
+html:has(#learn-dialog[open]) { overflow: hidden }
 .field{@apply w-full rounded-lg border border-ink/20 bg-white px-4 py-3 text-ink}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 main > [data-section], #root > [data-section] {

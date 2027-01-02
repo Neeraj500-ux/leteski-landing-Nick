@@ -3,7 +3,7 @@ import {
   ArrowUpRight, ArrowRight, ArrowLeftRight, Code2, Palette,
   Mic, GraduationCap, Globe2, Wallet, Video, Zap, BookOpen, Users,
 } from 'lucide-react'
-import { links } from '../links'
+import { EnquiryButton } from './ui'
 
 const violet = 'bg-violet-100 text-violet-700'
 const orange = 'bg-orange-100 text-orange-700'
@@ -83,21 +83,19 @@ export default function Hero({ children }) {
             </div>
 
             <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3 lg:justify-start">
-              <a
-                href={links.learn}
+              <EnquiryButton
                 className={`group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-r from-[#21113f] to-[#6d28d9] px-6 py-4 text-[15px] font-bold text-white shadow-[0_14px_35px_rgba(76,29,149,0.4)] transition hover:-translate-y-1 active:scale-95 motion-reduce:transform-none sm:w-auto sm:py-3.5 sm:text-sm ${focus}`}
               >
                 <Shine />
                 <BookOpen size={18} /> Start Learning Today
                 <ArrowUpRight size={18} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-              </a>
-              <a
-                href={links.teach}
+              </EnquiryButton>
+              <EnquiryButton
                 className={`group flex w-full items-center justify-center gap-2.5 rounded-2xl border-2 border-violet-300 bg-white/90 px-6 py-3.5 text-[15px] font-bold text-[#28164f] backdrop-blur transition hover:-translate-y-1 hover:border-violet-500 hover:bg-violet-50 active:scale-95 motion-reduce:transform-none sm:w-auto sm:border sm:border-violet-200 sm:bg-white/80 sm:py-3.5 sm:text-sm ${focus}`}
               >
                 <GraduationCap size={21} /> Become a Teacher
                 <ArrowRight size={17} className="transition group-hover:translate-x-1" />
-              </a>
+              </EnquiryButton>
             </div>
 
             <div className="order-2 mx-auto mt-3 flex w-full max-w-full items-center justify-center gap-3 rounded-2xl border border-violet-200 bg-white/80 px-3 py-3 shadow-[0_8px_22px_-10px_rgba(109,40,217,0.35)] sm:mt-5 sm:w-fit sm:px-4 lg:hidden">

@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { links } from '../links'
+import { EnquiryButton } from './ui'
 
 export default function Navbar() {
   return (
@@ -37,8 +37,7 @@ export default function Navbar() {
           </a>
 
           <div className="nx-action relative shrink-0">
-            <a
-              href={links.signup}
+            <EnquiryButton
               className="group relative flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-[#21113f] py-1.5 pl-5 pr-1.5 text-[12px] font-bold text-white shadow-[0_10px_28px_-6px_rgba(76,29,149,0.7)] transition-transform motion-safe:hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-700 sm:gap-3 sm:pl-7 sm:text-sm"
             >
               {/* Hover par violet rang neeche se bharta hai */}
@@ -54,7 +53,7 @@ export default function Navbar() {
               <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-200 to-amber-400 text-[#21113f] transition-transform duration-300 motion-safe:group-hover:rotate-45 sm:h-10 sm:w-10">
                 <ArrowUpRight size={18} strokeWidth={2.4} />
               </span>
-            </a>
+            </EnquiryButton>
           </div>
 
           <div

@@ -1,8 +1,7 @@
 import { useReducedMotion } from '../useReducedMotion'
 import { MotionConfig, motion } from 'framer-motion'
 import { ArrowRight, BookOpen, GraduationCap, Lightbulb, Repeat2 } from 'lucide-react'
-import { Section } from './ui'
-import { links } from '../links'
+import { EnquiryButton, Section } from './ui'
 
 const ease = [0.22, 1, 0.36, 1]
 const loop = (duration, extra) => ({ duration, repeat: Infinity, ease: 'easeInOut', ...extra })
@@ -16,15 +15,15 @@ const icons = [
   [Repeat2, 'bottom-24 right-14 text-violet-700', -8],
 ]
 
-function Cta({ children, href, dark }) {
+function Cta({ children, dark }) {
   return (
-    <motion.a href={href} whileHover={{ y: -4 }} whileTap={{ scale: 0.96 }} className={`group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full py-1.5 pl-6 pr-1.5 text-base font-bold focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-violet-700 sm:w-[270px] sm:pl-7 ${dark ? 'bg-slate-950 text-white shadow-[0_18px_35px_-14px_#0f172a]' : 'bg-white text-slate-950 shadow-[0_18px_35px_-18px_#4c1d95] ring-1 ring-violet-200'}`}>
+    <EnquiryButton whileHover={{ y: -4 }} whileTap={{ scale: 0.96 }} className={`group relative flex min-h-[60px] w-full items-center justify-between gap-3 overflow-hidden rounded-full py-1.5 pl-6 pr-1.5 text-base font-bold focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-violet-700 sm:w-[270px] sm:pl-7 ${dark ? 'bg-slate-950 text-white shadow-[0_18px_35px_-14px_#0f172a]' : 'bg-white text-slate-950 shadow-[0_18px_35px_-18px_#4c1d95] ring-1 ring-violet-200'}`}>
       <span aria-hidden="true" className={`absolute inset-0 translate-y-full transition-transform duration-300 group-hover:translate-y-0 motion-reduce:transition-none ${dark ? 'bg-violet-700' : 'bg-violet-100'}`} />
       <span className="relative text-left">{children}</span>
       <span aria-hidden="true" className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full transition-transform duration-300 group-hover:-rotate-45 ${dark ? 'bg-white text-slate-950' : 'bg-slate-950 text-white'}`}>
         <ArrowRight size={21} />
       </span>
-    </motion.a>
+    </EnquiryButton>
   )
 }
 
@@ -61,8 +60,8 @@ export default function FinalCTA() {
           </motion.p>
 
           <motion.div {...rise(0.3)} className="mx-auto mt-8 flex max-w-sm flex-col items-center justify-center gap-4 sm:max-w-none sm:flex-row sm:flex-wrap">
-            <Cta dark href={links.signup}>Join Leteski Today</Cta>
-            <Cta href={links.teach}>Become a Teacher</Cta>
+            <Cta dark>Join Leteski Today</Cta>
+            <Cta>Become a Teacher</Cta>
           </motion.div>
 
           <motion.p {...rise(0.45)} className="mx-auto mt-10 max-w-3xl rounded-2xl border border-dashed border-violet-300 bg-white/70 px-4 py-4 font-display text-base font-bold text-slate-900 [text-wrap:balance] sm:rounded-full sm:px-8 sm:text-xl">

@@ -7,13 +7,14 @@ import {
 } from 'framer-motion'
 import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react'
 import { links } from '../links'
+import { EnquiryButton } from './ui'
 
 const quick = [
   ['Home', '#top'],
   ['About Us', links.about],
-  ['Explore Skills', '#skills'],
+  ['Explore Skills'],
   ['How It Works', links.home],
-  ['Become a Teacher', links.teach],
+  ['Become a Teacher'],
   ['Contact Us', links.contact],
 ]
 
@@ -101,26 +102,19 @@ function Col({ h, items, reduced, index }) {
       />
 
       <ul className="m-0 list-none space-y-3 p-0">
-        {items.map(([title, url]) => (
-          <li key={title} className="min-w-0">
-            <a
-              href={url}
-              className="
-                lf-link text-[13px]
-                leading-[1.7]
-                focus-visible:rounded-sm
-                focus-visible:outline
-                focus-visible:outline-2
-                focus-visible:outline-offset-4
-                focus-visible:outline-amber-400
-                sm:text-[14px]
-                lg:text-[15px]
-              "
-            >
-              {title}
-            </a>
-          </li>
-        ))}
+        {items.map(([title, url]) => {
+          const Item = url ? 'a' : EnquiryButton
+          return (
+            <li key={title} className="min-w-0">
+              <Item
+                href={url}
+                className="lf-link text-left text-[13px] leading-[1.7] focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400 sm:text-[14px] lg:text-[15px]"
+              >
+                {title}
+              </Item>
+            </li>
+          )
+        })}
       </ul>
     </motion.div>
   )

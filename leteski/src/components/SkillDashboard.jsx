@@ -7,6 +7,7 @@ import {
   Mic, Wallet, Video, CheckCircle2,
 } from 'lucide-react'
 import { IconBox, Shine } from './heroUi'
+import { EnquiryButton } from './ui'
 
 const ease = [0.22, 1, 0.36, 1]
 const violet = 'bg-violet-100 text-violet-700'
@@ -154,9 +155,7 @@ export default function SkillDashboard() {
               </motion.div>
             </motion.div>
 
-            <button
-              type="button"
-              onClick={() => step(1)}
+            <EnquiryButton
               className={`flex w-full items-center gap-2.5 rounded-xl border border-emerald-100 bg-emerald-50 p-3 text-left transition hover:bg-emerald-100 active:scale-95 ${focus}`}
             >
               <span className="relative grid place-items-center">
@@ -165,7 +164,7 @@ export default function SkillDashboard() {
               </span>
               <p className="text-xs font-bold text-emerald-900">Discover a new skill match</p>
               <ArrowRight size={16} aria-hidden="true" className="ml-auto shrink-0 text-emerald-700" />
-            </button>
+            </EnquiryButton>
           </div>
         </div>
       </motion.div>
