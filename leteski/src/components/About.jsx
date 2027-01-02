@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { GraduationCap, Users, Repeat2, ArrowRight } from 'lucide-react'
-import { EnquiryButton, Section } from './ui'
+import { EnquiryButton, mainCtaLabel, Section } from './ui'
 
 const points = [
   ['Learn', 'Explore new skills with people and teachers who share practical knowledge.', GraduationCap],
@@ -154,7 +154,7 @@ export default function About() {
           <EnquiryButton
             className="group mt-6 flex min-h-[52px] w-full items-center justify-between gap-4 rounded-full bg-gradient-to-r from-violet-700 to-slate-950 py-2 pl-6 pr-2 text-sm font-bold text-white shadow-xl shadow-violet-700/30 transition hover:-translate-y-1 active:scale-95 sm:mx-auto sm:w-fit lg:mx-0"
           >
-            Explore Leteski
+            {mainCtaLabel}
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-950 transition-transform group-hover:-rotate-45">
               <ArrowRight aria-hidden="true" size={18} />
             </span>

@@ -5,7 +5,7 @@ import {
   useScroll, useSpring, useTransform,
 } from 'framer-motion'
 import { ArrowRight, Compass, Repeat2, Rocket, UserPlus } from 'lucide-react'
-import { EnquiryButton, Section } from './ui'
+import { EnquiryButton, mainCtaLabel, Section } from './ui'
 
 const steps = [
   ['Join Leteski', 'Create your profile and begin your learning journey.', UserPlus, '#7c3aed'],
@@ -191,7 +191,7 @@ export default function HowItWorks() {
               transition={loop(2.4)}
             />
             <EnquiryButton
-              className="group relative flex min-h-[60px] w-full items-center justify-between gap-6 overflow-hidden rounded-full border-2 border-black bg-black py-2 transition-colors duration-300 hover:text-black pl-8 pr-2 text-base font-bold text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:text-lg"
+              className="group relative flex min-h-[60px] w-full items-center justify-between gap-2 sm:gap-6 overflow-hidden rounded-full border-2 border-black bg-black py-2 transition-colors duration-300 hover:text-black pl-4 sm:pl-8 pr-2 text-sm min-[360px]:text-base font-bold text-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-black sm:w-auto sm:text-lg"
             >
               {/* White fill rises on hover */}
               <span aria-hidden="true" className="absolute inset-0 translate-y-full bg-white transition-transform duration-300 ease-out group-hover:translate-y-0 motion-reduce:transition-none" />
@@ -202,7 +202,7 @@ export default function HowItWorks() {
                 animate={live ? { x: '460%' } : undefined}
                 transition={loop(1.4, { repeatDelay: 1.8 })}
               />
-              <span className="relative">Get Started Today</span>
+              <span className="relative">{mainCtaLabel}</span>
               <span aria-hidden="true" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-black transition duration-300 group-hover:bg-black group-hover:text-white group-hover:-rotate-45">
                 <ArrowRight size={22} />
               </span>

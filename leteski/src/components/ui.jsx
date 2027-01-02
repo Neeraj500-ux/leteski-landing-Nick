@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 
+export const mainCtaLabel = 'Start Exchanging Skills'
+
 export function EnquiryButton(props) {
   return <motion.button {...props} type="button" aria-haspopup="dialog" aria-controls="learn-dialog" />
 }

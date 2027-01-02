@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { EnquiryButton } from './ui'
+import { EnquiryButton, mainCtaLabel } from './ui'
 
 export default function Navbar() {
   return (
@@ -26,19 +26,19 @@ export default function Navbar() {
           <a
             href="#top"
             aria-label="Leteski Home"
-            className="group relative flex min-w-0 items-center gap-2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700 sm:gap-3"
+            className="group relative flex min-w-0 items-center gap-1 min-[380px]:gap-2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-700 sm:gap-3"
           >
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-violet-50 to-amber-50 p-1 ring-1 ring-violet-100 transition-transform duration-500 motion-safe:group-hover:rotate-[-8deg] motion-safe:group-hover:scale-110 sm:h-12 sm:w-12">
+            <span className="grid h-9 w-9 min-[380px]:h-10 min-[380px]:w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-violet-50 to-amber-50 p-1 ring-1 ring-violet-100 transition-transform duration-500 motion-safe:group-hover:rotate-[-8deg] motion-safe:group-hover:scale-110 sm:h-12 sm:w-12">
               <img src="/logo-64.webp" srcSet="/logo-64.webp 64w, /logo-128.webp 128w" sizes="(min-width: 640px) 40px, 32px" width="40" height="40" alt="" className="h-full w-full object-contain" />
             </span>
-            <span aria-hidden="true" className="font-display text-[22px] font-extrabold tracking-[-0.04em] text-[#21113f] transition-colors group-hover:text-violet-700 sm:text-[28px]">
+            <span aria-hidden="true" className="font-display text-lg min-[380px]:text-[22px] font-extrabold tracking-[-0.04em] text-[#21113f] transition-colors group-hover:text-violet-700 sm:text-[28px]">
               Leteski
             </span>
           </a>
 
           <div className="nx-action relative shrink-0">
             <EnquiryButton
-              className="group relative flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-[#21113f] py-1.5 pl-5 pr-1.5 text-[12px] font-bold text-white shadow-[0_10px_28px_-6px_rgba(76,29,149,0.7)] transition-transform motion-safe:hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-700 sm:gap-3 sm:pl-7 sm:text-sm"
+              className="group relative flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-[#21113f] min-h-11 px-3 py-1.5 min-[380px]:pl-5 min-[380px]:pr-1.5 text-[12px] font-bold text-white shadow-[0_10px_28px_-6px_rgba(76,29,149,0.7)] transition-transform motion-safe:hover:-translate-y-0.5 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-700 sm:gap-3 sm:pl-7 sm:text-sm"
             >
               {/* Hover par violet rang neeche se bharta hai */}
               <span aria-hidden="true" className="absolute inset-0 translate-y-full rounded-full bg-gradient-to-r from-violet-700 to-fuchsia-600 transition-transform duration-500 group-hover:translate-y-0" />
@@ -46,11 +46,11 @@ export default function Navbar() {
               {/* Text roll */}
               <span className="relative block h-5 overflow-hidden leading-5">
                 <span className="block transition-transform duration-300 motion-safe:group-hover:-translate-y-5">
-                  <span className="block">Get Started</span>
-                  <span aria-hidden="true" className="block">Get Started</span>
+                  <span className="block">{mainCtaLabel}</span>
+                  <span aria-hidden="true" className="block">{mainCtaLabel}</span>
                 </span>
               </span>
-              <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-amber-200 to-amber-400 text-[#21113f] transition-transform duration-300 motion-safe:group-hover:rotate-45 sm:h-10 sm:w-10">
+              <span className="relative hidden h-8 w-8 shrink-0 min-[380px]:grid place-items-center rounded-full bg-gradient-to-br from-amber-200 to-amber-400 text-[#21113f] transition-transform duration-300 motion-safe:group-hover:rotate-45 sm:h-10 sm:w-10">
                 <ArrowUpRight size={18} strokeWidth={2.4} />
               </span>
             </EnquiryButton>

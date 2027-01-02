@@ -3,7 +3,7 @@ import {
   ArrowUpRight, ArrowRight, ArrowLeftRight, Code2, Palette,
   Mic, GraduationCap, Globe2, Wallet, Video, Zap, BookOpen, Users,
 } from 'lucide-react'
-import { EnquiryButton } from './ui'
+import { EnquiryButton, mainCtaLabel } from './ui'
 
 const violet = 'bg-violet-100 text-violet-700'
 const orange = 'bg-orange-100 text-orange-700'
@@ -87,7 +87,7 @@ export default function Hero({ children }) {
                 className={`group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-2xl bg-gradient-to-r from-[#21113f] to-[#6d28d9] px-6 py-4 text-[15px] font-bold text-white shadow-[0_14px_35px_rgba(76,29,149,0.4)] transition hover:-translate-y-1 active:scale-95 motion-reduce:transform-none sm:w-auto sm:py-3.5 sm:text-sm ${focus}`}
               >
                 <Shine />
-                <BookOpen size={18} /> Start Learning Today
+                <BookOpen size={18} /> {mainCtaLabel}
                 <ArrowUpRight size={18} className="transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </EnquiryButton>
               <EnquiryButton

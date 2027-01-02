@@ -19,7 +19,7 @@ import {
   ArrowRight,
 } from 'lucide-react'
 
-import { EnquiryButton, Section } from './ui'
+import { EnquiryButton, mainCtaLabel, Section } from './ui'
 
 const cats = [
   [Bot, 'Artificial Intelligence', 'Explore AI concepts, tools and emerging technologies.'],
@@ -553,7 +553,7 @@ function ExploreButton({ reduced, inView }) {
         )}
 
         <span className="relative z-10">
-          Explore All Categories
+          {mainCtaLabel}
         </span>
 
         {/* Original arrow retained */}
