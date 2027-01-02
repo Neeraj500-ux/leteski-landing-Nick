@@ -72,7 +72,7 @@ export function setupLearnForm() {
       clearTimeout(timeout)
       request = null
       fields.disabled = submit.disabled = false
-      label.textContent = 'Continue to Login'
+      label.textContent = 'Continue'
     }
   }, { signal })
 

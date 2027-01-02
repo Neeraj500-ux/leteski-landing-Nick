@@ -4,7 +4,7 @@ import { links } from '../links'
 function Field({ label, icon: Icon, prefix, ...props }) {
   return (
     <label className="block min-w-0 text-sm font-bold text-[#21113f]">
-      {label}
+      {label}{props.required && <span aria-hidden="true" className="text-rose-700"> *</span>}
       <span className="relative mt-1.5 block">
         <span className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center gap-2">
           <Icon aria-hidden="true" size={18} className="text-violet-600" />
@@ -12,7 +12,6 @@ function Field({ label, icon: Icon, prefix, ...props }) {
         </span>
         <input
           {...props}
-          required
           className={`h-12 w-full min-w-0 rounded-xl border border-violet-200 bg-white ${prefix ? 'pl-[5.25rem]' : 'pl-10'} pr-3 text-base font-medium text-slate-900 transition placeholder:text-slate-400 hover:border-violet-400 focus:border-violet-600 focus:outline-none focus:ring-4 focus:ring-violet-100`}
         />
       </span>
@@ -42,9 +41,9 @@ export default function LearnDialog() {
 
         <form method="post" className="mt-3 min-[360px]:mt-5 sm:mt-7">
           <fieldset className="grid min-w-0 gap-3 min-[360px]:gap-4 sm:grid-cols-2 sm:gap-5">
-            <Field label="Name" icon={User} name="name" autoComplete="name" maxLength={100} pattern=".*\S.*" placeholder="Your full name" />
+            <Field label="Name" icon={User} name="name" required autoComplete="name" maxLength={100} pattern=".*\S.*" placeholder="Your full name" />
             <Field
-              label="Mobile Number" icon={Phone} prefix="+91" name="mobile"
+              label="Mobile Number" icon={Phone} prefix="+91" name="mobile" required
               type="tel" inputMode="numeric" autoComplete="tel-national"
               maxLength={10} pattern="[0-9]{10}" title="Enter exactly 10 digits"
               placeholder="10-digit number"
@@ -54,7 +53,7 @@ export default function LearnDialog() {
           </fieldset>
           <p role="alert" className="mt-4 rounded-xl bg-rose-50 p-3 text-sm font-semibold text-rose-800 empty:hidden" />
           <button type="submit" className="mt-4 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#21113f] to-[#6d28d9] px-4 py-3 text-base font-bold text-white shadow-lg shadow-violet-900/20 transition hover:brightness-110 disabled:cursor-wait disabled:opacity-70 min-[360px]:mt-6">
-            <span aria-live="polite">Continue to Login</span>
+            <span aria-live="polite">Continue</span>
             <ArrowRight aria-hidden="true" size={19} />
           </button>
           <p className="mt-4 text-center text-xs leading-relaxed text-slate-600">
